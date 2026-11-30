@@ -1,9 +1,9 @@
 {
- "atualizadoEm": "2026-11-30T03:16:03.086Z",
+ "atualizadoEm": "2026-11-30T20:59:25.208Z",
  "fonte": "Cardápio+ USP (uspdigital.usp.br/rucard)",
  "restaurantes": {
   "central": {
-   "atualizadoEm": "2026-11-30T03:16:03.086Z",
+   "atualizadoEm": "2026-11-30T20:59:25.208Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -16,12 +16,12 @@
       "Minipão / refresco"
      ],
      "jantar": [
-      "Arroz / feijão / arroz integral",
+      "Arroz / feijão preto / arroz integral",
       "Bife de alcatra com molho roti",
       "Opção: PVT com vagem",
       "Abobrinha no vapor",
       "Salada de escarola",
-      "Bananada",
+      "Barra de cereal",
       "Minipão / refresco"
      ]
     },
@@ -116,7 +116,7 @@
    }
   },
   "prefeitura": {
-   "atualizadoEm": "2026-11-30T03:16:03.086Z",
+   "atualizadoEm": "2026-11-30T20:59:25.208Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -189,7 +189,7 @@
    }
   },
   "fisica": {
-   "atualizadoEm": "2026-11-30T03:16:03.086Z",
+   "atualizadoEm": "2026-11-30T20:59:25.208Z",
    "dias": {
     "2026-11-30": {
      "almoco": [],
@@ -222,7 +222,7 @@
    }
   },
   "quimica": {
-   "atualizadoEm": "2026-11-30T03:16:03.086Z",
+   "atualizadoEm": "2026-11-30T20:59:25.208Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -236,7 +236,7 @@
      ],
      "jantar": [
       "Arroz / feijão / arroz integral",
-      "Filé de peito de frango empanado",
+      "Filé de frango com molho de cebola",
       "Opção: PVT com legumes",
       "Creme de milho",
       "Salada de almeirão",
