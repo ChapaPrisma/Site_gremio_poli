@@ -1,9 +1,9 @@
 {
- "atualizadoEm": "2026-12-03T15:13:40.734Z",
+ "atualizadoEm": "2026-12-03T17:52:37.183Z",
  "fonte": "Cardápio+ USP (uspdigital.usp.br/rucard)",
  "restaurantes": {
   "central": {
-   "atualizadoEm": "2026-12-03T15:13:40.734Z",
+   "atualizadoEm": "2026-12-03T17:52:37.183Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -116,7 +116,7 @@
    }
   },
   "prefeitura": {
-   "atualizadoEm": "2026-12-03T15:13:40.734Z",
+   "atualizadoEm": "2026-12-03T17:52:37.183Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -189,7 +189,7 @@
    }
   },
   "fisica": {
-   "atualizadoEm": "2026-12-03T15:13:40.734Z",
+   "atualizadoEm": "2026-12-03T17:52:37.183Z",
    "dias": {
     "2026-11-30": {
      "almoco": [],
@@ -222,7 +222,7 @@
    }
   },
   "quimica": {
-   "atualizadoEm": "2026-12-03T15:13:40.734Z",
+   "atualizadoEm": "2026-12-03T17:52:37.183Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -296,7 +296,7 @@
      ],
      "jantar": [
       "Arroz / feijão preto / arroz integral",
-      "Lagarto assado com molho argentino",
+      "Coxa e sobrecoxa de frango assada",
       "Opção: PVT com cogumelos",
       "Batata-doce sauté",
       "Salada de alface",
@@ -316,7 +316,7 @@
      ],
      "jantar": [
       "Arroz / feijão / arroz integral",
-      "Filé de peito de frango grelhado com molho mostarda",
+      "Lagarto ao molho argentino",
       "Opção: Ovos mexidos com ervas e tomate",
       "Chuchu com azeitonas",
       "Salada de rúcula",
