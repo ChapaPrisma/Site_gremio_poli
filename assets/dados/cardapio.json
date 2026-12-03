@@ -1,9 +1,9 @@
 {
- "atualizadoEm": "2026-12-03T10:00:19.552Z",
+ "atualizadoEm": "2026-12-03T15:13:40.734Z",
  "fonte": "Cardápio+ USP (uspdigital.usp.br/rucard)",
  "restaurantes": {
   "central": {
-   "atualizadoEm": "2026-12-03T10:00:19.552Z",
+   "atualizadoEm": "2026-12-03T15:13:40.734Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -116,7 +116,7 @@
    }
   },
   "prefeitura": {
-   "atualizadoEm": "2026-12-03T10:00:19.552Z",
+   "atualizadoEm": "2026-12-03T15:13:40.734Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -160,7 +160,7 @@
       "Lombo assado com molho de abacaxi",
       "Opção: Berinjela recheada com PVT e ricota",
       "Batata rústica",
-      "Salada de rúcula",
+      "Salada de almeirão",
       "Pavê de chocolate com mousse de maracujá",
       "Minipão / refresco"
      ],
@@ -189,7 +189,7 @@
    }
   },
   "fisica": {
-   "atualizadoEm": "2026-12-03T10:00:19.552Z",
+   "atualizadoEm": "2026-12-03T15:13:40.734Z",
    "dias": {
     "2026-11-30": {
      "almoco": [],
@@ -222,7 +222,7 @@
    }
   },
   "quimica": {
-   "atualizadoEm": "2026-12-03T10:00:19.552Z",
+   "atualizadoEm": "2026-12-03T15:13:40.734Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -290,7 +290,7 @@
       "Copa lombo com molho de limão",
       "Opção: PVT com espinafre",
       "Vagem com milho",
-      "Salada de almeirão",
+      "Salada de escarola e repolho",
       "Melancia",
       "Minipão / refresco"
      ],
