@@ -1,9 +1,9 @@
 {
- "atualizadoEm": "2026-12-04T16:44:15.813Z",
+ "atualizadoEm": "2026-12-04T21:05:32.859Z",
  "fonte": "Cardápio+ USP (uspdigital.usp.br/rucard)",
  "restaurantes": {
   "central": {
-   "atualizadoEm": "2026-12-04T16:44:15.813Z",
+   "atualizadoEm": "2026-12-04T21:05:32.859Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -97,10 +97,10 @@
      ],
      "jantar": [
       "Arroz / feijão / arroz integral",
-      "Lombo com molho de limão",
+      "Almôndegas com molho ao sugo",
       "Opção: PVT com mandioquinha",
       "Escarola à provençal",
-      "Salada de beterraba",
+      "Salada de almeirão",
       "Laranja",
       "Minipão / refresco"
      ]
@@ -116,7 +116,7 @@
    }
   },
   "prefeitura": {
-   "atualizadoEm": "2026-12-04T16:44:15.813Z",
+   "atualizadoEm": "2026-12-04T21:05:32.859Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -189,7 +189,7 @@
    }
   },
   "fisica": {
-   "atualizadoEm": "2026-12-04T16:44:15.813Z",
+   "atualizadoEm": "2026-12-04T21:05:32.859Z",
    "dias": {
     "2026-11-30": {
      "almoco": [],
@@ -222,7 +222,7 @@
    }
   },
   "quimica": {
-   "atualizadoEm": "2026-12-04T16:44:15.813Z",
+   "atualizadoEm": "2026-12-04T21:05:32.859Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
