@@ -1,9 +1,9 @@
 {
- "atualizadoEm": "2026-12-03T17:52:37.183Z",
+ "atualizadoEm": "2026-12-04T10:58:56.896Z",
  "fonte": "Cardápio+ USP (uspdigital.usp.br/rucard)",
  "restaurantes": {
   "central": {
-   "atualizadoEm": "2026-12-03T17:52:37.183Z",
+   "atualizadoEm": "2026-12-04T10:58:56.896Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -116,7 +116,7 @@
    }
   },
   "prefeitura": {
-   "atualizadoEm": "2026-12-03T17:52:37.183Z",
+   "atualizadoEm": "2026-12-04T10:58:56.896Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
@@ -170,8 +170,8 @@
      "almoco": [
       "Arroz / feijão preto / arroz integral",
       "Sobrecoxa de frango assada",
-      "Opção: Charuto de PVT",
-      "Repolho com ervas finas",
+      "Opção: PVT com cogumelos",
+      "Acelga refogada",
       "Salada de cenoura e beterraba ralada",
       "Banana",
       "Minipão / refresco"
@@ -189,7 +189,7 @@
    }
   },
   "fisica": {
-   "atualizadoEm": "2026-12-03T17:52:37.183Z",
+   "atualizadoEm": "2026-12-04T10:58:56.896Z",
    "dias": {
     "2026-11-30": {
      "almoco": [],
@@ -222,7 +222,7 @@
    }
   },
   "quimica": {
-   "atualizadoEm": "2026-12-03T17:52:37.183Z",
+   "atualizadoEm": "2026-12-04T10:58:56.896Z",
    "dias": {
     "2026-11-30": {
      "almoco": [
