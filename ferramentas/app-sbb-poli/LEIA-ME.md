@@ -53,6 +53,8 @@ dá acesso a recursos do celular: notificações, compartilhar e salvar arquivos
 - **Modo app:** o app marca `<html data-app>` e o CSS esconde o que é do site institucional, como a
   faixa "Novo site em construção", o menu do Grêmio e o rodapé institucional. O índice da Área do
   aluno vira uma barra de abas embaixo, por exemplo: Início, Bandejões, Salas, Meu Amor e SBB.
+- **Movimento:** `assets/js/movimento.js` (entrada do título e revelações na rolagem) já respeita o
+  "reduzir movimento" do sistema; no app vale o mesmo ajuste do iOS e do Android, sem nada a mudar.
 - **Dados sempre frescos:** `cardapio.json` e `salas.json` são gerados pelo agendamento do GitHub.
   No app, eles devem vir do site no ar, não da cópia empacotada, que envelhece. O GitHub Pages
   responde com `Access-Control-Allow-Origin: *`, então dá para buscar de dentro do app. Ideia: um

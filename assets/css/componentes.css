@@ -563,3 +563,98 @@
 .marca small { font: 600 .72rem var(--fonte); color: var(--tinta-suave); }
 .marca img { width: auto; }
 @media (max-width: 560px) { .marca span { display: none; } }
+
+/* ---------- Movimento (assets/js/movimento.js) ----------
+   Uma entrada por página (o h1 sobe linha a linha, o sol do horizonte nasce, a abertura aparece em sequência)
+   e revelações discretas na rolagem. Só existe com a classe .mov no <html>, que o script põe quando a pessoa
+   não pediu menos movimento; sem ela, nada aqui se aplica e tudo aparece normalmente. */
+:root { --mov-curva: cubic-bezier(.16, 1, .3, 1); }
+.mov-entrando .mov-caixa > :not(.horizonte):not([data-componente]) { opacity: 0; }
+.mov-linha { display: block; overflow: hidden; padding-bottom: .12em; margin-bottom: -.12em; }
+.mov-linha > span { display: block; animation: mov-sobe .8s var(--mov-curva) var(--d, 0ms) both; }
+.mov-surge { animation: mov-surge .65s var(--mov-curva) var(--d, 0ms) both; }
+.mov-sol { animation: mov-sol 1.2s var(--mov-curva) .15s both; }
+.mov .mov-r { opacity: 0; translate: 0 18px; transition: opacity .7s var(--mov-curva) var(--d, 0ms), translate .7s var(--mov-curva) var(--d, 0ms); }
+.mov .mov-r.is-vis { opacity: 1; translate: 0 0; }
+.mov .mov-foto { clip-path: inset(100% 0 0 0); transition: clip-path .9s var(--mov-curva) var(--d, 0ms); }
+.mov .mov-foto.is-vis { clip-path: inset(0 0 0 0); }
+@keyframes mov-sobe { from { translate: 0 105%; } to { translate: 0 0; } }
+@keyframes mov-surge { from { opacity: 0; translate: 0 14px; } to { opacity: 1; translate: 0 0; } }
+@keyframes mov-sol { from { translate: 0 60%; } to { translate: 0 0; } }
+@media (prefers-reduced-motion: reduce) {
+  .mov-linha > span, .mov-surge, .mov-sol { animation: none !important; }
+  .mov .mov-r, .mov .mov-foto, .mov-entrando .mov-caixa > * { opacity: 1 !important; translate: none !important; clip-path: none !important; transition: none !important; }
+}
+@media print {
+  .mov .mov-r, .mov .mov-foto, .mov-entrando .mov-caixa > * { opacity: 1 !important; translate: none !important; clip-path: none !important; }
+}
+
+/* ---------- O Portal do aluno, por dentro (página inicial, componentes/portal-abas.js) ---------- */
+.bloco--noite { background: var(--tinta); color: #fff; }
+.bloco--noite .bloco__topo p { color: rgba(255, 255, 255, .78); }
+.vitrine__abas { position: relative; display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); border: 2px solid rgba(255, 255, 255, .9); border-radius: var(--raio); overflow: hidden; }
+.vitrine__marcador { position: absolute; top: 0; left: 0; z-index: 0; background: var(--azul); transition: transform .26s cubic-bezier(.4, 0, .2, 1), width .26s cubic-bezier(.4, 0, .2, 1), height .26s cubic-bezier(.4, 0, .2, 1); }
+.vitrine__aba { position: relative; z-index: 1; min-height: 76px; padding: 12px 10px; border: 0; border-right: 1px solid rgba(255, 255, 255, .3); background: transparent; color: rgba(255, 255, 255, .78); font: 800 1.05rem/1.2 var(--fonte-titulo); cursor: pointer; transition: color .18s; }
+.vitrine__aba:last-of-type { border-right: 0; }
+.vitrine__aba:hover, .vitrine__aba[aria-selected="true"] { color: #fff; }
+/* a aba escolhida fica sublinhada, mesmo quando o marcador vai até outra aba com o mouse */
+.vitrine__aba[aria-selected="true"]::after { content: ""; position: absolute; left: 16px; right: 16px; bottom: 10px; height: 3px; border-radius: 2px; background: var(--sol); }
+.vitrine__aba:focus-visible { outline: 3px solid var(--sol); outline-offset: -6px; }
+.vitrine__palco { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, 1fr); margin-top: 20px; min-height: 420px; border-radius: var(--raio); overflow: hidden; background: var(--papel); color: var(--tinta); }
+.vitrine__painel { display: flex; flex-direction: column; align-items: flex-start; gap: 12px; padding: clamp(22px, 3vw, 38px); }
+.vitrine__painel:focus-visible { outline: 3px solid var(--sol); outline-offset: -3px; }
+.vitrine__painel.is-trocando > * { animation: mov-surge .45s var(--mov-curva) both; }
+.vitrine__painel.is-trocando > :nth-child(2) { animation-delay: 40ms; }
+.vitrine__painel.is-trocando > :nth-child(3) { animation-delay: 80ms; }
+.vitrine__painel.is-trocando > :nth-child(4) { animation-delay: 120ms; }
+.vitrine__painel.is-trocando > :nth-child(5) { animation-delay: 160ms; }
+.vitrine__agora { display: flex; align-items: center; gap: 8px; font-size: .85rem; color: var(--tinta-suave); }
+.vitrine__titulo { font-size: clamp(1.5rem, 2.6vw, 2rem); }
+.vitrine__resumo { max-width: 46ch; color: var(--tinta-suave); }
+.vitrine__vivo { width: 100%; }
+.vitrine__lista { list-style: none; margin: 0; padding: 0; }
+.vitrine__lista li { display: grid; grid-template-columns: minmax(0, 1fr) auto; align-items: center; gap: 2px 12px; padding: 10px 0; border-top: 1px solid var(--linha); }
+.vitrine__lista li:last-child { border-bottom: 1px solid var(--linha); }
+.vitrine__lista li small { grid-column: 1 / -1; font-size: .88rem; color: var(--tinta-suave); }
+.vitrine__cor { display: inline-block; width: 10px; height: 10px; margin-right: 8px; border-radius: 50%; vertical-align: 1px; }
+.vitrine__numero { margin-bottom: 8px; color: var(--tinta-suave); }
+.vitrine__numero b { margin-right: 6px; font: 800 2.6rem/1 var(--fonte-titulo); color: var(--azul); }
+.vitrine__nota { margin-top: 8px; font-size: .88rem; color: var(--tinta-suave); }
+.vitrine__ir { margin-top: auto; }
+.vitrine__foto { position: relative; margin: 0; min-height: 240px; background: var(--painel); }
+.vitrine__foto img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.vitrine__foto figcaption, .novidade__foto figcaption { position: absolute; right: 8px; bottom: 8px; padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--tinta) 72%, transparent); color: #fff; font-size: .72rem; }
+@media (max-width: 760px) {
+  .vitrine__abas { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+  .vitrine__aba { min-height: 58px; font-size: .95rem; border-bottom: 1px solid rgba(255, 255, 255, .3); }
+  .vitrine__aba:nth-of-type(3n) { border-right: 0; }
+  .vitrine__aba:nth-last-of-type(-n + 3) { border-bottom: 0; }
+  .vitrine__aba[aria-selected="true"]::after { bottom: 7px; left: 12px; right: 12px; }
+  .vitrine__palco { grid-template-columns: minmax(0, 1fr); min-height: 0; }
+  .vitrine__foto { min-height: 170px; }
+}
+
+/* ---------- O que há de novo no portal (página inicial, componentes/novidades.js) ----------
+   O destaque ocupa as duas linhas da esquerda; um cartão em amarelo quebra o ritmo. */
+.novidades { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
+.novidade { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(20px, 2.6vw, 30px); border: var(--borda); border-radius: var(--raio); background: var(--papel); transition: box-shadow .18s, translate .18s; }
+.novidade--destaque { grid-row: 1 / span 2; }
+.novidade--sol { background: var(--sol); }
+.novidade:hover { box-shadow: 0 5px 0 var(--tinta); translate: 0 -2px; }
+.novidade:has(a:focus-visible) { outline: 3px solid var(--sol); outline-offset: 3px; }
+.novidade--sol:has(a:focus-visible) { outline-color: var(--tinta); }
+.novidade__foto { position: relative; width: 100%; margin: 0 0 6px; aspect-ratio: 16 / 10; overflow: hidden; border-radius: 6px; background: var(--painel); }
+.novidade__foto img { width: 100%; height: 100%; object-fit: cover; transition: scale .35s var(--mov-curva); }
+.novidade:hover .novidade__foto img { scale: 1.03; }
+.novidade__data { font: 700 .85rem var(--fonte); color: var(--tinta-suave); }
+.novidade__titulo { font-size: clamp(1.25rem, 2.2vw, 1.6rem); }
+.novidade--destaque .novidade__titulo { font-size: clamp(1.5rem, 3vw, 2.1rem); }
+.novidade__titulo a { color: var(--tinta); text-decoration: none; outline: none; }
+.novidade__titulo a::after { content: ""; position: absolute; inset: 0; border-radius: var(--raio); }
+.novidade__texto { max-width: 52ch; color: var(--tinta-suave); }
+.novidade--sol .novidade__data, .novidade--sol .novidade__texto { color: var(--tinta); }
+.novidade__ir { margin-top: auto; padding-top: 6px; font-weight: 800; color: var(--tinta); border-bottom: 2px solid currentColor; }
+@media (max-width: 760px) {
+  .novidades { grid-template-columns: minmax(0, 1fr); }
+  .novidade--destaque { grid-row: auto; }
+}

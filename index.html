@@ -10,10 +10,10 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,600..800&family=Nunito:wght@400;600;700;800&display=swap">
-  <link rel="stylesheet" href="assets/css/tokens.css?v=202611102110">
-  <link rel="stylesheet" href="assets/css/base.css?v=202611102110">
-  <link rel="stylesheet" href="assets/css/componentes.css?v=202611102110">
-  <script type="module" src="assets/js/site.js?v=202611102110"></script>
+  <link rel="stylesheet" href="assets/css/tokens.css?v=202612062028">
+  <link rel="stylesheet" href="assets/css/base.css?v=202612062028">
+  <link rel="stylesheet" href="assets/css/componentes.css?v=202612062028">
+  <script type="module" src="assets/js/site.js?v=202612062028"></script>
 </head>
 <body>
   <a class="pular" href="#conteudo">Pular para o conteúdo</a>
@@ -87,6 +87,28 @@
           <article class="social"><h3>Auxílio para idiomas</h3><p>Auxílio financeiro no Poliglota Idiomas, para que todo aluno possa estudar uma língua.</p></article>
         </div>
         <p class="sociais__mais"><a href="projetos/#social">Ver todos os projetos e o apoio ao aluno</a></p>
+      </div>
+    </section>
+
+    <!-- O Portal do aluno, por dentro: abas com cada seção funcionando, com os dados de hoje (componentes/portal-abas.js) -->
+    <section class="bloco bloco--noite" id="portal-por-dentro" aria-labelledby="portal-dentro-titulo">
+      <div class="container">
+        <div class="bloco__topo">
+          <h2 id="portal-dentro-titulo">O Portal do aluno, por dentro</h2>
+          <p>Muito do portal já funciona: o cardápio do bandejão, as salas livres, os circulares, a grade montada sem choque de horário.</p>
+        </div>
+        <div data-componente="portal-abas"></div>
+      </div>
+    </section>
+
+    <!-- Novidades do portal: o que entrou no ar e quando (assets/js/dados/novidades.js) -->
+    <section class="bloco bloco--papel" id="novidades" aria-labelledby="novidades-titulo">
+      <div class="container">
+        <div class="bloco__topo">
+          <h2 id="novidades-titulo">O que há de novo no portal</h2>
+          <p>O que entrou no ar, com a data.</p>
+        </div>
+        <div data-componente="novidades"></div>
       </div>
     </section>
 

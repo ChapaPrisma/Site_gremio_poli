@@ -64,6 +64,17 @@ O site segue o documento "A Nova Era do Grêmio Politécnico": um portal aberto 
 
 Regras de conteúdo: o que é plano aparece como plano, com estado visível; nada de funcionalidade de mentira; onde dá para agir hoje, a página oferece uma ação real (e-mail com assunto pronto, YouTube, Bandejões).
 
+## Página inicial: o portal por dentro e as novidades
+
+Duas seções da página inicial mostram o portal funcionando:
+
+- **"O Portal do aluno, por dentro"** (`componentes/portal-abas.js`): um índice em abas com um marcador que desliza até a aba apontada (setas, Home e End também trocam de aba). O painel de cada aba usa o título, o resumo e o botão da seção no registro (`assets/js/ramificacoes.js`) e, nas abas com dado ao vivo, os mesmos arquivos das páginas: os bandejões abertos agora e o prato da refeição que ainda vai acontecer hoje (`cardapio.json`), as salas sem nada marcado no USPolis neste minuto (`salas.json`, com o mesmo cache de 1 hora da página das salas) e os circulares que passam na Poli no dia (`dados/circulares.js`). Sem dado, a aba diz isso. A foto é a vista aérea da Poli do Politécnicos, com o crédito.
+- **"O que há de novo no portal"** (`componentes/novidades.js`): a primeira novidade é o destaque e ocupa duas linhas, com foto; uma das outras sai em amarelo. Os itens estão em `assets/js/dados/novidades.js`: só o que entrou no ar de verdade, com a data do lançamento e os textos que as próprias páginas usam.
+
+## Movimento
+
+`assets/js/movimento.js` (chamado pelo `site.js`) faz duas coisas, uma vez por página: a entrada (o h1 sobe linha a linha por trás de uma máscara, o sol do horizonte nasce e o resto da abertura aparece em sequência) e as revelações na rolagem (cada bloco aparece quando entra na tela; cartões de uma grade em cascata curta; fotos se revelam de baixo para cima). Quem pede menos movimento no sistema não vê nada disso; sem JavaScript, na impressão ou no que já está na tela ao abrir, tudo aparece normalmente. Para tirar um trecho do movimento, ponha `data-sem-movimento` nele (o Jornal já fica de fora, porque tem a própria animação). O CSS fica no fim de `componentes.css`.
+
 ## Destaques da Área do aluno
 
 O carrossel no topo de `aluno/` mostra eventos principais, avisos e notícias do momento. Cada peça é só uma imagem, com o texto desenhado nela. Para pôr um destaque no ar, salve a imagem (1600 × 900 px) em `assets/img/destaques/` e acrescente um item em `assets/js/dados/destaques.js`, com o texto da imagem em `alt`, o `link` (opcional) e a data `ate` (opcional, o destaque some sozinho depois dela). O próprio arquivo explica cada campo, inclusive a versão para celular (`imagemCelular`, 1080 × 1350 px).
