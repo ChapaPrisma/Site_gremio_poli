@@ -1,9 +1,9 @@
 {
- "atualizadoEm": "2026-12-07T03:13:48.106Z",
+ "atualizadoEm": "2026-12-07T21:34:55.573Z",
  "fonte": "Cardápio+ USP (uspdigital.usp.br/rucard)",
  "restaurantes": {
   "central": {
-   "atualizadoEm": "2026-12-07T03:13:48.106Z",
+   "atualizadoEm": "2026-12-07T21:34:55.573Z",
    "dias": {
     "2026-12-07": {
      "almoco": [
@@ -11,16 +11,16 @@
       "Empanado de frango",
       "Opção: Lentilha",
       "Creme de milho",
-      "Salada de escarola",
+      "Salada de escarola com beterraba",
       "Laranja",
       "Minipão / refresco"
      ],
      "jantar": [
       "Arroz / feijão / arroz integral",
       "Bife de alcatra com molho roti",
-      "Opção: PVT com batata",
-      "Berinjela à italiana",
-      "Salada de acelga",
+      "Opção: PVT com vagem",
+      "Chuchu com cenoura",
+      "Salada de beterraba com escarola",
       "Bananada",
       "Minipão / refresco"
      ]
@@ -116,7 +116,7 @@
    }
   },
   "prefeitura": {
-   "atualizadoEm": "2026-12-07T03:13:48.106Z",
+   "atualizadoEm": "2026-12-07T21:34:55.573Z",
    "dias": {
     "2026-12-07": {
      "almoco": [
@@ -189,7 +189,7 @@
    }
   },
   "fisica": {
-   "atualizadoEm": "2026-12-07T03:13:48.106Z",
+   "atualizadoEm": "2026-12-07T21:34:55.573Z",
    "dias": {
     "2026-11-30": {
      "almoco": [],
@@ -222,7 +222,7 @@
    }
   },
   "quimica": {
-   "atualizadoEm": "2026-12-07T03:13:48.106Z",
+   "atualizadoEm": "2026-12-07T21:34:55.573Z",
    "dias": {
     "2026-12-07": {
      "almoco": [
