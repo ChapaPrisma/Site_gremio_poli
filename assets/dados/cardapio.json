@@ -1,9 +1,9 @@
 {
- "atualizadoEm": "2026-12-07T21:34:55.573Z",
+ "atualizadoEm": "2026-12-08T20:08:32.034Z",
  "fonte": "Cardápio+ USP (uspdigital.usp.br/rucard)",
  "restaurantes": {
   "central": {
-   "atualizadoEm": "2026-12-07T21:34:55.573Z",
+   "atualizadoEm": "2026-12-08T20:08:32.034Z",
    "dias": {
     "2026-12-07": {
      "almoco": [
@@ -32,16 +32,16 @@
       "Opção: Escondidinho de shimeji",
       "Repolho refogado",
       "Salada de beterraba",
-      "Abacaxi",
+      "Uva",
       "Minipão / refresco"
      ],
      "jantar": [
       "Arroz / feijão / arroz integral",
       "Almôndegas com molho ao sugo",
-      "Opção: PVT com brócolis",
+      "Opção: PVT com batata",
       "Macarrão ao alho e óleo",
       "Salada de alface",
-      "Laranja",
+      "Banana",
       "Minipão / refresco"
      ]
     },
@@ -116,7 +116,7 @@
    }
   },
   "prefeitura": {
-   "atualizadoEm": "2026-12-07T21:34:55.573Z",
+   "atualizadoEm": "2026-12-08T20:08:32.034Z",
    "dias": {
     "2026-12-07": {
      "almoco": [
@@ -132,21 +132,21 @@
     },
     "2026-12-08": {
      "almoco": [
-      "Arroz / feijão / arroz integral",
+      "Arroz / feijão preto / arroz integral",
       "Filé de coxa de frango assado",
       "Opção: Ervilha seca com cenoura",
       "Chuchu acebolado",
-      "Salada de rúcula",
-      "Minibolo",
+      "Salada de agrião",
+      "Bananada",
       "Minipão / refresco"
      ],
      "jantar": []
     },
     "2026-12-09": {
      "almoco": [
-      "Arroz / feijão preto / arroz integral",
-      "Hambúrguer grelhado com molho de mostarda",
-      "Opção: Hambúrguer de PVT com molho de mostarda",
+      "Arroz / feijão / arroz integral",
+      "Contrafilé em tiras acebolada",
+      "Opção: PVT à pizzaiolo",
       "Caponata de berinjela",
       "Salada de alface",
       "Laranja",
@@ -189,7 +189,7 @@
    }
   },
   "fisica": {
-   "atualizadoEm": "2026-12-07T21:34:55.573Z",
+   "atualizadoEm": "2026-12-08T20:08:32.034Z",
    "dias": {
     "2026-11-30": {
      "almoco": [],
@@ -222,7 +222,7 @@
    }
   },
   "quimica": {
-   "atualizadoEm": "2026-12-07T21:34:55.573Z",
+   "atualizadoEm": "2026-12-08T20:08:32.034Z",
    "dias": {
     "2026-12-07": {
      "almoco": [
@@ -238,7 +238,7 @@
       "Arroz / feijão / arroz integral",
       "Bife de contrafilé grelhado com molho de cebola",
       "Opção: Torta madalena de PVT (vegetal)",
-      "Couve-flor com azeitonas",
+      "Couve-flor com azeitonas e vagem",
       "Salada de acelga",
       "Barra de cereal",
       "Minipão / refresco"
