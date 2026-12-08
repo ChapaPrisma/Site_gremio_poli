@@ -1,11 +1,12 @@
 // Área do politécnico (politecnico/): a rede de ex-alunos. "Encontre a sua turma" busca por curso e
 // ano de entrada na vitrine pública (view politecnicos_publico do Supabase; ferramentas/supabase/
 // politecnico.sql). Enquanto a tabela não existe, a busca mostra a turma vazia com o convite para
-// entrar na rede. Os formulários (entrar na rede, mandar fotos) passam pelo aviso de proposta.
+// entrar na rede. Os formulários "Entre para a rede" e "Mande as fotos" ainda não gravam em lugar nenhum
+// (a tabela de politecnico.sql não foi criada): no envio, um aviso na própria página manda escrever por e-mail.
 // Uso: marcação em politecnico/index.html e <div data-componente="area-politecnico"></div>.
 
-import { cursos } from "../dados/cursos.js?v=202612062208";
-import { supabase, configurado } from "../dados/contas.js?v=202612062208";
+import { cursos } from "../dados/cursos.js?v=202612081303";
+import { supabase, configurado } from "../dados/contas.js?v=202612081303";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nomeCurso = (id) => cursos.find((c) => c.id === id)?.nome || id;
@@ -19,6 +20,20 @@ export default async function areaPolitecnico(_alvo, { site }) {
   // na busca, "Todos os cursos"; no cadastro, a pessoa escolhe o dela
   document.querySelectorAll("[data-cursos]").forEach((s) => (s.innerHTML = s.closest("[data-local]") ? opcoesCurso : opcoesCurso.replace('<option value="">Todos os cursos</option>', '<option value="">Escolha o curso</option>')));
   document.querySelectorAll("[data-anos]").forEach((s) => (s.innerHTML = `<option value="">Escolha o ano</option>` + opcoesAno));
+
+  // Cadastro na rede e envio de fotos: ainda sem banco. Em vez de enviar, o aviso diz como fazer por e-mail.
+  const email = site.contato?.email;
+  const ainda = { fRede: "O cadastro na rede ainda não está ligado.", fFotoTurma: "O envio de fotos da turma ainda não está ligado." };
+  for (const [id, texto] of Object.entries(ainda)) {
+    const f = document.getElementById(id);
+    if (!f) continue;
+    f.addEventListener("submit", (e) => {
+      e.preventDefault();
+      let aviso = f.nextElementSibling?.classList.contains("pol-ainda") ? f.nextElementSibling : null;
+      if (!aviso) { aviso = document.createElement("p"); aviso.className = "nota pol-ainda"; aviso.setAttribute("role", "status"); f.after(aviso); }
+      aviso.innerHTML = `${texto}${email ? ` Enquanto isso, escreva para <a href="mailto:${email}">${email}</a>.` : ""}`;
+    });
+  }
 
   const saida = document.getElementById("turmaResultado");
   // o banco carrega em segundo plano; a busca não espera por ele mais de 6 segundos

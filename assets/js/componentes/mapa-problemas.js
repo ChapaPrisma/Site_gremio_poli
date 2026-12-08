@@ -8,9 +8,9 @@
 // (dados/problemas.js, ferramentas/supabase/problemas.sql). As fotos vão para um bucket privado: só a gestão
 // vê, no portal interno. No mapa público aparecem categoria, texto, data, situação e apoios.
 
-import { CATEGORIAS, SITUACOES, PERTO, carregarProblemas, distancia, iconeSvg } from "../dados/problemas.js?v=202612062208";
-import { bienio } from "../dados/predios-poli.js?v=202612062208";
-import { supabase } from "../dados/contas.js?v=202612062208";
+import { CATEGORIAS, SITUACOES, PERTO, carregarProblemas, distancia, iconeSvg } from "../dados/problemas.js?v=202612081303";
+import { bienio } from "../dados/predios-poli.js?v=202612081303";
+import { supabase } from "../dados/contas.js?v=202612081303";
 
 const NS = "http://www.w3.org/2000/svg";
 const GRAU = Math.PI / 180;
@@ -209,7 +209,7 @@ export default async function mapaProblemas(alvo, { url, site }) {
       <p>${esc(pr.texto)}</p>
       <p class="mp__balao-meta">Registrado em ${dataCurta(pr.criado_em)} · ${esc(SITUACOES[pr.situacao] || "")}${pr.apoios ? ` · ${pr.apoios} ${pr.apoios === 1 ? "pessoa também viu" : "pessoas também viram"}` : ""}</p>
       ${pr.resposta ? `<p class="mp__balao-resposta"><b>Resposta do Grêmio:</b> ${esc(pr.resposta)}</p>` : ""}
-      ${pr.situacao !== "resolvido" ? `<button type="button" class="chip" data-apoiar="${esc(pr.id)}" data-so-se-eleita>Eu também vi isso</button>` : ""}`;
+      ${pr.situacao !== "resolvido" ? `<button type="button" class="chip" data-apoiar="${esc(pr.id)}">Eu também vi isso</button>` : ""}`;
     balao.hidden = false; posicionarBalao();
   }
   function posicionarBalao() {
@@ -261,7 +261,7 @@ export default async function mapaProblemas(alvo, { url, site }) {
     const proximos = problemas.filter((p) => p.situacao !== "resolvido" && distancia(rascunho, p) <= PERTO).sort((a, b) => distancia(rascunho, a) - distancia(rascunho, b));
     perto.hidden = !proximos.length;
     perto.innerHTML = proximos.length ? `<p><b>Perto daqui já registraram:</b> se for o mesmo problema, apoie o registro em vez de criar outro. Assim ele pesa mais na pauta.</p>
-      <ul>${proximos.slice(0, 4).map((p) => `<li>${iconeSvg(p.categoria, 22)}<span><b>${esc(CATEGORIAS[p.categoria]?.rotulo || "")}</b>: ${esc(p.texto)} <small>(${Math.round(distancia(rascunho, p))} m daqui, em ${dataCurta(p.criado_em)}${p.apoios ? `, ${p.apoios} apoio${p.apoios === 1 ? "" : "s"}` : ""})</small></span><button type="button" class="chip" data-apoiar="${esc(p.id)}" data-so-se-eleita>É o mesmo: eu também vi</button></li>`).join("")}</ul>` : "";
+      <ul>${proximos.slice(0, 4).map((p) => `<li>${iconeSvg(p.categoria, 22)}<span><b>${esc(CATEGORIAS[p.categoria]?.rotulo || "")}</b>: ${esc(p.texto)} <small>(${Math.round(distancia(rascunho, p))} m daqui, em ${dataCurta(p.criado_em)}${p.apoios ? `, ${p.apoios} apoio${p.apoios === 1 ? "" : "s"}` : ""})</small></span><button type="button" class="chip" data-apoiar="${esc(p.id)}">É o mesmo: eu também vi</button></li>`).join("")}</ul>` : "";
   }
   $("#mpLocal").addEventListener("click", async () => {
     estadoLocal.textContent = "Pegando a sua localização…";

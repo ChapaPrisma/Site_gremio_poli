@@ -7,17 +7,17 @@
 // de reclamações (dados/reclamacoes.js, Supabase) e as grades dos cursos (assets/dados/disciplinas.json).
 // O texto das reclamações nunca chega ao público: só a gestão lê, no portal interno.
 
-import { lugares, lugarDe } from "../dados/unidades-usp.js?v=202612062208";
-import { NATUREZAS, semestres, carregarResumo, enviarReclamacao } from "../dados/reclamacoes.js?v=202612062208";
-import { cursos } from "../dados/cursos.js?v=202612062208";
-import { ligarBusca } from "./busca-disciplina.js?v=202612062208";
-import { carregarIndice, linkJupiter, textoCreditos } from "./ficha-disciplina.js?v=202612062208";
+import { lugares, lugarDe } from "../dados/unidades-usp.js?v=202612081303";
+import { NATUREZAS, semestres, carregarResumo, enviarReclamacao } from "../dados/reclamacoes.js?v=202612081303";
+import { cursos } from "../dados/cursos.js?v=202612081303";
+import { ligarBusca } from "./busca-disciplina.js?v=202612081303";
+import { carregarIndice, linkJupiter, textoCreditos } from "./ficha-disciplina.js?v=202612081303";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const dataBR = (iso) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR") : "");
 // As cores vêm de tokens.css (--dado-1 a --dado-4: reclamações, do pouco ao muito; --dado-vazio; --tinta...),
 // para a troca de identidade ser só lá. Os valores abaixo valem só se a folha de estilo não carregar.
-let RAMPA = ["#f0a27e", "#e0672f", "#b5471a", "#7f2f10"], BASE = "#b9b3a8", TINTA = "#0f1f3d", TINTA_SUAVE = "#4a5470", GRUPO = "#b292f5";
+let RAMPA = ["#a3b0f0", "#6577dc", "#3644b0", "#1b2470"], BASE = "#b4b9c9", TINTA = "#121735", TINTA_SUAVE = "#4a5070", GRUPO = "#ffd84d";
 function lerCores() {
   const css = getComputedStyle(document.documentElement), v = (n, padrao) => css.getPropertyValue(n).trim() || padrao;
   RAMPA = RAMPA.map((c, i) => v(`--dado-${i + 1}`, c));
