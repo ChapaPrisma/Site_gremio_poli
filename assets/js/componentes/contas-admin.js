@@ -7,13 +7,13 @@
 // interface: quem protege os dados de verdade são as regras do banco.
 // Uso: #painelEntrada, #areaAdmin com #painelContas, e <div data-componente="contas-admin"></div>.
 
-import { supabase, configurado, carregar, extrato, reais, dataBR, CATEGORIAS, INICIO_CONTAS } from "../dados/contas.js?v=202612081303";
-import { hojeSP } from "../dados/tempo.js?v=202612081303";
-import { projetosAdmin } from "./projetos-admin.js?v=202612081303";
-import { vendasAdmin } from "./vendas-admin.js?v=202612081303";
-import { problemasAdmin } from "./problemas-admin.js?v=202612081303";
-import { reclamacoesAdmin } from "./reclamacoes-admin.js?v=202612081303";
-import { ementasAdmin } from "./ementas-admin.js?v=202612081303";
+import { supabase, configurado, carregar, extrato, reais, dataBR, CATEGORIAS, INICIO_CONTAS } from "../dados/contas.js?v=202612081455";
+import { hojeSP } from "../dados/tempo.js?v=202612081455";
+import { projetosAdmin } from "./projetos-admin.js?v=202612081455";
+import { vendasAdmin } from "./vendas-admin.js?v=202612081455";
+import { problemasAdmin } from "./problemas-admin.js?v=202612081455";
+import { reclamacoesAdmin } from "./reclamacoes-admin.js?v=202612081455";
+import { ementasAdmin } from "./ementas-admin.js?v=202612081455";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 
