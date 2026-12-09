@@ -22,6 +22,7 @@ index.html                 página inicial
 projetos/, eventos/, …     uma pasta por ramificação, gerada por ferramentas/paginas.mjs
 aluno/                     Área do aluno: o portal aberto do Novo Grêmio (páginas escritas à mão)
   fuja-do-nabo/            hub de estudos
+    p2/, p3/               Fuja das P2 e Fuja das P3: uma página por matéria, com os PDFs (geradas por ferramentas/fuja-provas.mjs)
   extensoes/               hub dos grupos de extensão
   meu-amor/                eventos, esportes, cultura e o mural de memórias
   jornal/                  Jornal O Politécnico (estética de papel-jornal, assets/css/jornal.css)
@@ -44,6 +45,9 @@ assets/
     bandejoes.css          estilos só do guia dos bandejões
     portal.css             peças das páginas do portal (abertura, módulos, chamado, calendário, formulário)
     jornal.css             estilos só do Jornal O Politécnico
+    fuja.css               as abas de provas resolvidas na página do Fuja do Nabo
+    fuja-provas.css        cores e ajustes das páginas das matérias da Fuja das P2 e das P3 (à mão)
+    fuja-provas-gerado.css o CSS dessas páginas, trazido dos sites originais (gerado, não editar)
   dados/
     cardapio.json          cardápio da semana, gerado por ferramentas/cardapio.mjs
     salas.json             salas e ocupações dos próximos 14 dias, gerado por ferramentas/salas.mjs
@@ -111,6 +115,17 @@ As contas ficam num banco Supabase (leitura pública, escrita só para a lista d
 
 As vendas da loja entram sozinhas na Transparência: o painel **Vendas da loja** (em `admin/`) grava cada venda na tabela `vendas`, e um gatilho do banco (`ferramentas/supabase/loja.sql`) publica o total de cada dia como uma receita, sem nenhum dado de quem comprou. O futuro checkout online só precisa gravar os pedidos pagos na mesma tabela.
 
+## Fuja das P2 e Fuja das P3 (Fuja do Nabo)
+
+Provas antigas de P2 e de P3 transcritas e resolvidas questão por questão, com o Raio-X de cada matéria (o que cai, quanto vale, padrões, armadilhas, banco de questões e simulado com cronômetro) e, na P3, o Guia da P3. Nasceram como sites próprios da chapa Prisma ([fuja-das-p2](https://github.com/ChapaPrisma/fuja-das-p2) e [fuja-das-p3](https://github.com/ChapaPrisma/fuja-das-p3)) e entram no site por `node ferramentas/fuja-provas.mjs`, que:
+
+- gera uma página por matéria em `aluno/fuja-do-nabo/p2/<matéria>/` e `p3/<matéria>/`, com o cabeçalho, a trilha e o rodapé do site, e copia os PDFs (`pdf/`) como estão. A pasta da matéria usa o mesmo nome nas duas provas (o da P3), e as duas páginas apontam uma para a outra;
+- traz o CSS original escopado (`.fp--p3`, `.fp--p2`, `.fp--p2l`) para `assets/css/fuja-provas-gerado.css`, sem as cores da chapa; as cores do site e os ajustes ficam em `assets/css/fuja-provas.css`, escrito à mão;
+- tira o código das páginas (igual em todas as matérias) para `assets/js/fuja-provas/` (`p3.js`, `p2.js`, `notacao.js`; `barra.js` é escrito à mão), com o e-mail de `config.js` no lugar do Instagram da chapa;
+- grava o catálogo em `assets/js/dados/fuja-provas.js`, lido pelas abas "Fuja das P2" e "Fuja das P3" da página do Fuja do Nabo (`componentes/fuja-provas.js`, endereços `#fuja-p2` e `#fuja-p3`) e pela aba Fuja do Nabo da página inicial.
+
+Sem argumentos, o script clona ou atualiza os dois repositórios em `ferramentas/.cache/`; com `--p2=pasta --p3=pasta`, usa cópias locais. Rode de novo quando os sites originais mudarem (prova nova, correção de resolução) ou quando o e-mail de contato mudar em `config.js`. Nunca edite as páginas das matérias nem os arquivos gerados à mão: a próxima execução apaga a mudança. Se o código original mudar num trecho que o script substitui, ele para e diz qual substituição não achou (listas `TROCAS_P3` e `TROCAS_P2`). Os PDFs continuam com o visual da Prisma, porque são os arquivos originais.
+
 ## Salas da Poli
 
 A página `aluno/salas/` lê `assets/dados/salas.json`, gerado por `node ferramentas/salas.mjs` a partir do USPolis (sistema de alocação de salas da Poli). Como o USPolis não aceita chamadas diretas do navegador, o padrão é o mesmo do cardápio: o agendamento em `.github/workflows/salas.yml` roda o script de hora em hora, das 6h às 23h. **Cache de 1 hora, vital para não sobrecarregar o USPolis:** o script consulta o USPolis no máximo uma vez por hora, onde quer que rode (trava em `ferramentas/.cache/`, guardada entre as execuções do GitHub pelo `actions/cache`); os visitantes nunca chamam o USPolis, e o navegador ainda guarda o arquivo por 1 hora. Todo o crédito dos dados é do USPolis, e a página diz isso. De reuniões e eventos o arquivo guarda só o tipo, sem título nem quem reservou. A grade montada pelo aluno fica apenas no navegador dele.
@@ -163,7 +178,7 @@ O site veste a logo histórica do Grêmio (`assets/img/marca/gremio-azul.png`, `
 - nome e marca pelo `assets/js/config.js` (`site.nome`, `site.nomeCompleto`) e pelo cabeçalho e rodapé (`componentes/cabecalho.js`, `componentes/rodape.js`);
 - imagens com cor ou texto embutidos (banners de `assets/img/destaques/`) precisam ser refeitas se as cores mudarem.
 
-Os contatos (e-mail, telefone, redes) ainda são os provisórios da chapa, em `site.contato` e nos links `mailto:` das páginas: quando o Grêmio passar os canais oficiais, troque em `config.js` e procure `chapa.poli.prisma@gmail.com` no site inteiro (inclui o `action` do formulário do mural em `aluno/meu-amor/`).
+Os contatos (e-mail, telefone, redes) ainda são os provisórios da chapa, em `site.contato` e nos links `mailto:` das páginas: quando o Grêmio passar os canais oficiais, troque em `config.js` e procure `chapa.poli.prisma@gmail.com` no site inteiro (inclui o `action` do formulário do mural em `aluno/meu-amor/`) e rode `node ferramentas/fuja-provas.mjs` de novo, porque as páginas das matérias da Fuja das P2 e das P3 gravam o e-mail.
 
 ## Ao transferir o site para o Grêmio
 

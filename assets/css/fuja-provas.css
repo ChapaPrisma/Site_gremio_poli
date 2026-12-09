@@ -1,0 +1,105 @@
+/* Fuja das P2 e Fuja das P3: as páginas de cada matéria (aluno/fuja-do-nabo/p2/<matéria>/ e p3/<matéria>/).
+   O CSS que veio dos sites originais está em fuja-provas-gerado.css, escopado e sem as cores da chapa
+   (ferramentas/fuja-provas.mjs). Aqui ficam as variáveis que ele usa, apontando para os tokens do Grêmio,
+   e o que muda para a página caber no site: o topo com a trilha, a barra de seções presa embaixo do
+   cabeçalho fixo e os cartões com a borda de 2px. Os seletores repetem a força dos do arquivo gerado
+   (.fp .x contra .fp--p3 .x) e ganham por virem depois. */
+
+.fp {
+  --fg: var(--tinta); --muted: var(--tinta-suave); --bg: var(--fundo); --card: var(--papel); --soft: var(--painel); --line: var(--linha);
+  --band-fg: var(--tinta); --band-muted: var(--tinta-suave); --link: var(--azul);
+  --fp-acento: var(--sol);            /* fundos e marcas de destaque */
+  --fp-acento-texto: var(--azul);     /* texto de destaque: o amarelo não se lê no branco */
+  --fp-lilas: var(--dado-1);
+  --tag: var(--azul-tinta); --tag-fg: var(--azul-forte);
+  --warn-bg: var(--sol-claro); --warn-fg: var(--tinta); --ok-bg: var(--sol-claro); --ok-fg: var(--tinta);
+  /* mapa de calor "o que cai": a escala de quantidade do site (tokens.css), do "não apareceu" ao "em quase todas" */
+  --h0: var(--painel); --h1: var(--dado-1); --h2: var(--dado-3); --h3: var(--dado-4); --h-fg-dark: #fff;
+  --f-display: var(--fonte-titulo); --f-body: var(--fonte); --f-mono: var(--fonte);
+  --ease: cubic-bezier(.2, .8, .2, 1); --mola: cubic-bezier(.34, 1.56, .64, 1); --sombra: rgba(18, 23, 53, .3);
+  padding-bottom: 28px;
+}
+.fp .wrap { max-width: var(--largura); padding-inline: var(--gutter); }
+.fp :is(.clock, .qid, .pva, .bar .v, td.n) { font-variant-numeric: tabular-nums; }
+
+/* ---------- topo: trilha, selo, nome da matéria e os PDFs ---------- */
+.fp-topo { padding-top: 28px; padding-bottom: 6px; }
+.fp .fp-topo .trilha a { color: var(--tinta-suave); }
+.fp-selo { display: flex; flex-wrap: wrap; align-items: center; gap: 6px 12px; font-size: .92rem; font-weight: 600; color: var(--tinta-suave); }
+.fp-selo b { padding: 3px 12px; border: var(--borda); border-radius: 999px; background: var(--sol); color: var(--tinta); font-weight: 800; }
+.fp .fp-topo h1 { margin-top: 14px; max-width: 24ch; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.05; }
+.fp .fp-topo .sub { margin-top: 12px; max-width: 90ch; color: var(--tinta-suave); }
+.fp .fp-topo .sub b { color: var(--tinta); font-weight: 700; }
+.fp .fp-outra { margin-top: 12px; font-weight: 700; }
+.fp .fp-outra a { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+.fp .docs { margin-top: 18px; }
+.fp .docs a { border: 2px solid var(--tinta); background: var(--papel); color: var(--tinta); font-weight: 700; font-size: .85rem; }
+.fp .docs a:hover { background: var(--azul-tinta); border-color: var(--tinta); }
+.fp .docs a:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.fp .docs a.pdfguia { background: var(--sol); border-color: var(--tinta); color: var(--tinta); }
+.fp .docs .grp { margin-top: 8px; font-weight: 700; font-size: .88rem; color: var(--tinta-suave); }
+.fp .docs .revnota { border-left-color: var(--azul); color: var(--tinta); }
+.fp .docs .revnota a { color: var(--azul); }
+
+/* ---------- barra de seções: azul da logo, presa logo abaixo do cabeçalho do site ---------- */
+.fp nav.toc { top: calc(var(--altura-cabecalho) + 1px); z-index: 40; margin-top: 20px; background: var(--azul); border-bottom: 0; box-shadow: 0 3px 12px rgba(18, 23, 53, .2); }
+.fp nav.toc .wrap.toc-in { max-width: var(--largura); }
+.fp .toc-grp { font-size: .78rem; font-weight: 700; }
+.fp main section { scroll-margin-top: 56px; }   /* o site já desconta o cabeçalho (scroll-padding em base.css); isto é a barra */
+.fp .visor { scroll-margin-top: 56px; }
+
+/* ---------- seções em cartões, como no resto do site ---------- */
+.fp--p3 main > section { border: var(--borda); border-radius: var(--raio); box-shadow: none; }
+/* na lista da P2 os cartões são os anos; a seção fica solta */
+.fp--p2l main > section { padding-block: 28px 8px; border: 0; }
+.fp--p2l .prova { border: var(--borda); border-radius: var(--raio); background: var(--papel); }
+.fp--p2 main > section { margin-block: 16px; padding: 28px clamp(16px, 3.5vw, 34px) 30px; background: var(--papel); border: var(--borda); border-radius: var(--raio); }
+.fp--p2 main > section > .head { margin-bottom: 18px; padding-bottom: 14px; border-bottom: 1px solid var(--linha); }
+.fp--p2 #avisos { padding-top: 8px; }
+.fp .parte h2 { font-size: clamp(1.6rem, 4vw, 2.1rem); }
+.fp main > section > .head h2, .fp--p2 main > section .head h2 { font-size: clamp(1.35rem, 3vw, 1.6rem); }
+
+/* rótulos em texto normal, com tamanho que se lê */
+.fp .lbl { font-size: .86rem; font-weight: 700; }
+.fp .filters label { font-size: .85rem; font-weight: 700; color: var(--tinta-suave); }
+.fp table.pad th, .fp table.tr th { font-size: .82rem; font-weight: 700; }
+.fp table.heat td.t small { font-size: .78rem; }
+.fp .form small { font-size: .8rem; font-weight: 700; }
+.fp .pdfrot { font-size: .82rem; font-weight: 700; }
+.fp .gsub .lbl { font-weight: 700; }
+
+/* ---------- botões e campos no jeito do site ---------- */
+.fp .btn { border: 2px solid var(--tinta); border-radius: 999px; padding: 6px 15px; background: var(--papel); color: var(--tinta); font-weight: 700; text-decoration: none; }
+.fp .btn:hover { background: var(--azul-tinta); border-color: var(--tinta); }
+.fp .btn.pri { background: var(--sol); border-color: var(--tinta); color: var(--tinta); }
+.fp .btn.pri:hover { background: var(--sol); }
+.fp .btn.r { background: var(--tinta); border-color: var(--tinta); color: #fff; }
+.fp .btn.r:hover { background: var(--azul); border-color: var(--azul); }
+.fp .btn:focus-visible { outline: 3px solid var(--azul); outline-offset: 2px; }
+.fp .btn.min { padding: 2px 10px; }
+.fp select { border: 2px solid var(--tinta); border-radius: var(--raio-pequeno); padding: 7px 10px; font-weight: 600; }
+
+/* ---------- onde o amarelo não aparece: dados e marcas finas ganham o azul ---------- */
+.fp .bar .fill, .fp .prog-bar .fill { background: var(--azul); }
+.fp .mini { background: var(--dado-1); }
+.fp .mini.r { background: var(--azul); }
+.fp .cell.sel { box-shadow: 0 0 0 2px var(--papel), 0 0 0 4px var(--tinta); }
+.fp .qlink { border-bottom: 2px solid var(--sol); }
+.fp .qlink:hover { background: var(--sol-claro); }
+.fp .aviso, .fp .pegas div, .fp .selo { border-left-color: var(--azul); }
+.fp .aviso a { color: var(--azul); font-weight: 700; }   /* .aviso também é a faixa do topo do site (componentes.css) */
+.fp .dica { border-left-color: var(--dado-1); }
+.fp .dica.a, .fp .dica.c { border-left-color: var(--sol); }
+
+/* ---------- créditos ---------- */
+.fp-creditos { margin-top: 10px; padding-top: 6px; font-size: .88rem; color: var(--tinta-suave); }
+.fp .fp-creditos a { color: var(--azul); text-decoration: underline; text-underline-offset: 3px; }
+
+@media (max-width: 560px) {
+  .fp nav.toc { margin-top: 14px; }
+  .fp-topo { padding-top: 20px; }
+}
+
+/* filtros do banco: no celular, a opção mais longa não pode empurrar a página para o lado */
+.fp .filters label { min-width: 0; max-width: 100%; }
+.fp .filters select { max-width: 100%; text-overflow: ellipsis; }

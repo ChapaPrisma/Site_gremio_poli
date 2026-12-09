@@ -108,6 +108,14 @@ dá acesso a recursos do celular: notificações, compartilhar e salvar arquivos
 - **Fichas das disciplinas (Guia dos cursos, Salas, Fuja do Nabo):** o índice `assets/dados/disciplinas.json`
   (uns 10 a 40 KB) entra no pacote; as fichas completas (`assets/dados/disciplinas/<SIGLA>.json`) são baixadas
   quando o aluno abre e podem ficar em cache. Manter o crédito ao usp-mcp (Caio Castro e João Pedro Gunthen).
+- **Fuja das P2 e Fuja das P3 (`aluno/fuja-do-nabo/p2/`, `p3/`):**
+  - As páginas das matérias são geradas por `ferramentas/fuja-provas.mjs`; o app usa as mesmas.
+  - Os PDFs somam uns 165 MB: não entram no pacote. O app baixa cada um quando o aluno abre e pode guardar
+    os da matéria que ele marcar.
+  - Na P3, o visualizador de provas usa o pdf.js e o simulado monta o PDF com o pdf-lib, os dois de CDN
+    (pedem internet). No app, salvar o PDF montado com `@capacitor/filesystem` e entregar com `@capacitor/share`.
+  - O checklist do Guia da P3 fica no `localStorage` (`fuja-p3-check-*`) e deve ir para `@capacitor/preferences`.
+  - Os links de e-mail (`mailto:`) para avisar de erro abrem o app de e-mail.
 - **Circulares (`aluno/circulares/`):** trajetos, paradas e horários vêm do GTFS da SPTrans
   (`assets/dados/circulares.json`, uns 70 KB), bom para funcionar sem sinal. O mapa (Leaflet) precisa de
   internet para o fundo; a posição ao vivo depende da função `onibus` do Supabase.

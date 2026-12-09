@@ -2,7 +2,8 @@
 // Só coisas que aconteceram de verdade, com a data em que foram publicadas (do histórico do git). Os textos
 // são os que já estão no site, copiados das páginas de cada seção: nada de notícia inventada.
 //
-// A primeira da lista é o destaque (ocupa duas linhas, com foto). As outras vêm ao lado, na ordem da lista.
+// A primeira da lista é o destaque (ocupa a altura das outras, com foto). As outras vêm ao lado, na ordem da lista:
+// ponha a mais nova logo depois do destaque, para quem chega ver primeiro o que acabou de entrar.
 //
 //   data     "AAAA-MM-DD", o dia em que entrou no ar
 //   titulo   o nome da seção, como está no site
@@ -26,13 +27,12 @@ export const novidades = [
     credito: "Foto: Politécnicos",
   },
   {
-    // título e texto: a seção "Monte a sua grade" de aluno/salas/ e o destaque da Área do aluno
-    data: "2026-10-17",
-    titulo: "Monte a sua grade",
-    texto: "Monte a sua grade com as salas e baixe em PDF.",
-    link: "aluno/salas/#montador",
-    chamada: "Montar a grade",
-    cor: "sol",
+    // título: as duas abas da seção "Provas antigas resolvidas" de aluno/fuja-do-nabo/; texto: a introdução dela
+    data: "2026-12-09",
+    titulo: "Fuja das P2 e Fuja das P3",
+    texto: "Provas antigas de P2 e de P3 da Poli, transcritas e resolvidas questão por questão. Treine com a prova limpa no tempo real e só depois abra a resolução.",
+    link: "aluno/fuja-do-nabo/#provas",
+    chamada: "Ver as provas resolvidas",
   },
   {
     // título e texto: a seção "Mapa de problemas" de aluno/demandas/
@@ -41,5 +41,14 @@ export const novidades = [
     texto: "Bebedouro quebrado, banheiro sem papel, poste apagado, sala sem ar: marque no mapa do campus, com uma foto.",
     link: "aluno/demandas/#mapa",
     chamada: "Ver o mapa",
+  },
+  {
+    // título e texto: a seção "Monte a sua grade" de aluno/salas/ e o destaque da Área do aluno
+    data: "2026-10-17",
+    titulo: "Monte a sua grade",
+    texto: "Monte a sua grade com as salas e baixe em PDF.",
+    link: "aluno/salas/#montador",
+    chamada: "Montar a grade",
+    cor: "sol",
   },
 ];

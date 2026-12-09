@@ -191,6 +191,12 @@ export const ramificacoes = [
         estado: "em-construcao",
         resumo: "O hub de estudos da Poli: videoaulas, provas antigas resolvidas, exercícios para cada prova, os livros dos professores e um assistente com IA.",
         chamada: "Conhecer o hub de estudos",
+        // as duas abas das provas resolvidas, na própria página (aluno/fuja-do-nabo/#fuja-p2); cada matéria tem
+        // a sua página em aluno/fuja-do-nabo/p2|p3/<matéria>/ (ferramentas/fuja-provas.mjs)
+        filhos: [
+          { id: "fuja-p2", titulo: "Fuja das P2" },
+          { id: "fuja-p3", titulo: "Fuja das P3" },
+        ],
       },
       {
         id: "minerva",

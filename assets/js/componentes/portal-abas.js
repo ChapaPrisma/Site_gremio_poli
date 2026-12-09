@@ -4,8 +4,9 @@
 // (assets/js/ramificacoes.js); os dados, dos mesmos arquivos que as páginas usam. Nada é inventado: sem dado,
 // a aba diz isso. Uso: <div data-componente="portal-abas"></div>.
 
-import { bandejoes, situacao, carregarCardapio, hojeSP, agoraSP, hora } from "../dados/bandejoes.js?v=202612081455";
-import { LINHAS, GRUPOS } from "../dados/circulares.js?v=202612081455";
+import { bandejoes, situacao, carregarCardapio, hojeSP, agoraSP, hora } from "../dados/bandejoes.js?v=202612091842";
+import { LINHAS, GRUPOS } from "../dados/circulares.js?v=202612091842";
+import { fujaProvas } from "../dados/fuja-provas.js?v=202612091842";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -18,7 +19,7 @@ const ABAS = [
   { id: "salas", rotulo: "Salas livres", vivo: "neste minuto" },
   { id: "circulares", rotulo: "Circulares", vivo: "as linhas de hoje" },
   { id: "salas", ancora: "#montador", rotulo: "Grade horária", titulo: "Monte a sua grade", resumo: "O montador mostra todas as grades sem choque de horário; escolha a que preferir e leve para a sua grade.", chamada: "Montar a grade" },
-  { id: "fuja-do-nabo", rotulo: "Fuja do Nabo" },
+  { id: "fuja-do-nabo", rotulo: "Fuja do Nabo", vivo: "P2 e P3 resolvidas", ancora: "#provas", chamada: "Ver as provas resolvidas" },
   { id: "demandas", rotulo: "Demandas" },
 ];
 
@@ -100,6 +101,14 @@ export default function portalAbas(alvo, { url, raiz, encontrar, destino }) {
 
   /* ---------- o que cada aba mostra de vivo ---------- */
   const vivos = {
+    // as provas antigas resolvidas (Fuja das P2 e Fuja das P3), com os números dos sites originais
+    async "fuja-do-nabo"() {
+      const F = fujaProvas;
+      const conta = (q) => F[q].contador.filter((c) => c.rotulo !== "matérias").map((c) => `${c.n} ${c.rotulo}`.trim()).join(" · ");
+      const n = (q) => F.materias.filter((m) => m[q]).length;
+      return `<p class="vitrine__numero"><b>${F.materias.length}</b> matérias com provas antigas resolvidas</p>
+        <ul class="vitrine__lista">${["p2", "p3"].map((q) => `<li><b>Fuja das ${q.toUpperCase()}</b><span>${n(q)} matérias</span><small>${esc(conta(q))}</small></li>`).join("")}</ul>`;
+    },
     // os quatro bandejões: aberto agora ou quando abre, e o prato principal da refeição
     async bandejoes() {
       const c = await carregarCardapio(raiz);

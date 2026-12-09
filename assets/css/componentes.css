@@ -606,7 +606,7 @@
    O destaque ocupa as duas linhas da esquerda; um cartão em amarelo quebra o ritmo. */
 .novidades { display: grid; grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr); gap: 18px; }
 .novidade { position: relative; display: flex; flex-direction: column; align-items: flex-start; gap: 10px; padding: clamp(20px, 2.6vw, 30px); border: var(--borda); border-radius: var(--raio); background: var(--papel); transition: box-shadow .18s, translate .18s; }
-.novidade--destaque { grid-row: 1 / span 2; }
+.novidade--destaque { grid-row: 1 / span var(--linhas, 2); }   /* --linhas: quantas novidades vêm ao lado (novidades.js) */
 .novidade--sol { background: var(--sol); }
 .novidade:hover { box-shadow: 0 5px 0 var(--tinta); translate: 0 -2px; }
 .novidade:has(a:focus-visible) { outline: 3px solid var(--sol); outline-offset: 3px; }

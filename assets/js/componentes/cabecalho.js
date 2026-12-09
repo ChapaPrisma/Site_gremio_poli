@@ -3,15 +3,16 @@
 // "Índice" e a gaveta também traz os links do menu.
 // Qualquer elemento com data-abrir-gaveta, em qualquer lugar da página, abre a mesma gaveta.
 
-import { arvore, arvoreDaArea } from "./indice.js?v=202612081455";
+import { arvore, arvoreDaArea } from "./indice.js?v=202612091842";
 
 export default function cabecalho(alvo, contexto) {
   const { site, url } = contexto;
   const link = (i) => (i.local ? i.href : url(i.href));
 
   // Numa área com índice próprio (ex.: Área do aluno), a gaveta abre com esse índice, já que o
-  // índice lateral some em telas estreitas; o restante do site vem logo abaixo.
-  const area = document.querySelector('[data-componente="indice"][data-raiz]')?.dataset.raiz;
+  // índice lateral some em telas estreitas; o restante do site vem logo abaixo. Página larga, sem índice
+  // lateral, que pertence a uma área diz qual é em <body data-area="..."> (ex.: as matérias do Fuja das P3).
+  const area = document.querySelector('[data-componente="indice"][data-raiz]')?.dataset.raiz || document.body.dataset.area;
   const indiceDaArea = area && contexto.encontrar(area)
     ? `<nav class="indice indice--gaveta indice--gaveta-area" aria-label="Índice: ${contexto.encontrar(area).no.titulo}">${arvoreDaArea(contexto, area)}</nav>`
     : "";
