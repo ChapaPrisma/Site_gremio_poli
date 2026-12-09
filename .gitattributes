@@ -1,0 +1,10 @@
+# Arquivos binários: o git nunca deve mexer nos finais de linha deles (alguns PDFs parecem texto para o git,
+# e o autocrlf do Windows os corromperia num checkout).
+*.pdf  binary
+*.png  binary
+*.jpg  binary
+*.jpeg binary
+*.webp binary
+*.gif  binary
+*.ico  binary
+*.woff2 binary
