@@ -1,26 +1,31 @@
-// Provas antigas resolvidas, na página do Fuja do Nabo (aluno/fuja-do-nabo/#provas): duas abas, "Fuja das P2"
-// e "Fuja das P3", cada uma com as matérias por semestre e área, e o jeito de estudar com elas. Um marcador
-// amarelo desliza até a aba escolhida. O endereço #fuja-p2 ou #fuja-p3 abre a aba certa (os nós do índice
-// apontam para lá). Uso: <div data-componente="fuja-provas"></div>.
+// Provas antigas resolvidas, na página do Fuja do Nabo (aluno/fuja-do-nabo/#provas): três abas, "Fuja das P1",
+// "Fuja das P2" e "Fuja das P3", cada uma com as matérias por semestre e área, e o jeito de estudar com elas. Um
+// marcador amarelo desliza até a aba escolhida. O endereço #fuja-p1, #fuja-p2 ou #fuja-p3 abre a aba certa (os
+// nós do índice apontam para lá). Uso: <div data-componente="fuja-provas"></div>.
+//
+// A Fuja das P1 ainda não tem provas: a aba aparece vazia, com um aviso. Quando as matérias tiverem `p1` no
+// catálogo, ela se preenche sozinha, como as outras.
 //
 // Tudo vem de assets/js/dados/fuja-provas.js, gerado por ferramentas/fuja-provas.mjs a partir das páginas
 // iniciais dos sites originais: os números, os textos e os avisos ("1 de 3 provas parciais") são os de lá.
 
-import { fujaProvas as F } from "../dados/fuja-provas.js?v=202612091904";
+import { fujaProvas as F } from "../dados/fuja-provas.js?v=202612091912";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
-const PROVAS = ["p2", "p3"].filter((q) => F.materias.some((m) => m[q]));
+// a P1 aparece mesmo sem matérias (aba vazia, por enquanto); as outras, só se tiverem alguma
+const PROVAS = ["p1", "p2", "p3"].filter((q) => q === "p1" || F.materias.some((m) => m[q]));
+const temProvas = (q) => F.materias.some((m) => m[q]);
 // Cada parte da contagem fica inteira numa linha; no celular só a primeira aparece.
-const contagem = (q) => F[q].contador.map((c) => `<span>${esc(`${c.n} ${c.rotulo}`.trim())}</span>`).join('<span aria-hidden="true"> · </span>');
+const contagem = (q) => !F[q]?.contador ? "<span>Em breve</span>" : F[q].contador.map((c) => `<span>${esc(`${c.n} ${c.rotulo}`.trim())}</span>`).join('<span aria-hidden="true"> ·</span> ');
 
 export default function fujaProvas(alvo, { url }) {
   const inicial = () => PROVAS.find((q) => location.hash === `#fuja-${q}`) || (PROVAS.includes("p3") ? "p3" : PROVAS[0]);
   alvo.innerHTML = `<div class="fpa">
-    <div class="fpa__abas" role="tablist" aria-label="Provas resolvidas">
+    <div class="fpa__abas" role="tablist" aria-label="Provas resolvidas" style="--abas: ${PROVAS.length}">
       <span class="fpa__marcador" aria-hidden="true"></span>
       ${PROVAS.map((q) => `<button type="button" role="tab" class="fpa__aba" id="fuja-${q}" aria-controls="fpa-painel" aria-selected="false" tabindex="-1">
-        <span class="fpa__nome">Fuja das ${q.toUpperCase()}</span>
+        <span class="fpa__nome"><span class="fpa__fuja">Fuja das </span>${q.toUpperCase()}</span>
         <span class="fpa__conta">${contagem(q)}</span>
       </button>`).join("")}
     </div>
@@ -48,7 +53,7 @@ export default function fujaProvas(alvo, { url }) {
 
   // um cartão por matéria: sigla, nome, os números e os avisos do site original; a outra prova, se houver, ao lado
   function cartao(m, q) {
-    const outra = q === "p3" ? "p2" : "p3";
+    const outra = ["p2", "p3"].find((x) => x !== q && m[x]);
     const selos = [
       ...(q === "p2" && m.p2.selos.some((s) => /raio-x/i.test(s.texto)) ? [{ texto: "Raio-X da matéria" }] : []),
       ...m[q].selos.filter((s) => s.aviso),
@@ -66,10 +71,14 @@ export default function fujaProvas(alvo, { url }) {
 
   function desenhar() {
     const q = ativa;
+    if (!temProvas(q)) {
+      painel.innerHTML = `<p class="fpa__vazio"><b>A Fuja das ${q.toUpperCase()} ainda não tem provas.</b> Quando as primeiras entrarem, elas ficam nesta aba, do mesmo jeito que as de P2 e P3.</p>`;
+      return;
+    }
     const doSite = F.materias.filter((m) => m[q]);
     const semestres = [...new Set(doSite.map((m) => m.semestre))];
     painel.innerHTML = `
-      <p class="fpa__intro">${esc(F[q].intro)}</p>
+      ${F[q]?.intro ? `<p class="fpa__intro">${esc(F[q].intro)}</p>` : ""}
       ${semestres.map((s) => {
         const desta = doSite.filter((m) => m.semestre === s);
         const areas = [...new Set(desta.map((m) => m.area))];
@@ -78,7 +87,7 @@ export default function fujaProvas(alvo, { url }) {
           ${areas.map((a) => `${a ? `<p class="fpa__area">${esc(a)}</p>` : ""}<ul class="fpa__lista">${desta.filter((m) => m.area === a).map((m) => cartao(m, q)).join("")}</ul>`).join("")}
         </div>`;
       }).join("")}
-      ${F[q].passos?.length ? `<div class="fpa__como">
+      ${F[q]?.passos?.length ? `<div class="fpa__como">
         <h3>Como estudar com a Fuja das ${q.toUpperCase()}</h3>
         <ol class="fpa__passos">${F[q].passos.map((p) => `<li><small>${esc(p.quando)}</small><b>${esc(p.titulo)}</b><p>${esc(p.texto)}</p></li>`).join("")}</ol>
       </div>` : ""}`;

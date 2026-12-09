@@ -4,7 +4,7 @@
 .fuja-provas { --fpa-gap: 12px; }
 
 /* duas abas grandes, com um marcador amarelo que desliza até a escolhida */
-.fpa__abas { position: relative; display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border: var(--borda); border-radius: var(--raio); overflow: hidden; background: var(--papel); }
+.fpa__abas { position: relative; display: grid; grid-template-columns: repeat(var(--abas, 2), minmax(0, 1fr)); border: var(--borda); border-radius: var(--raio); overflow: hidden; background: var(--papel); }
 .fpa__marcador { position: absolute; top: 0; left: 0; z-index: 0; background: var(--sol); transition: transform .3s cubic-bezier(.4, 0, .2, 1), width .3s cubic-bezier(.4, 0, .2, 1), height .3s cubic-bezier(.4, 0, .2, 1); }
 .fpa__aba { position: relative; z-index: 1; display: flex; flex-direction: column; align-items: flex-start; gap: 4px; padding: 16px 20px 15px; border: 0; background: transparent; color: var(--tinta); font: inherit; text-align: left; cursor: pointer; }
 .fpa__aba + .fpa__aba { border-left: var(--borda); }
@@ -12,6 +12,7 @@
 .fpa__aba:focus-visible { outline: 3px solid var(--tinta); outline-offset: -7px; border-radius: 12px; }
 .fpa__nome { font: 800 clamp(1.25rem, 3.2cqi, 1.7rem)/1.1 var(--fonte-titulo); }
 .fpa__conta { font-size: .9rem; font-weight: 600; color: var(--tinta-suave); }
+.fpa__conta { display: block; max-width: 100%; }
 .fpa__conta > span { white-space: nowrap; }
 .fpa__aba[aria-selected="true"] .fpa__conta { color: var(--tinta); }
 
@@ -21,6 +22,8 @@
 .fpa__painel.is-trocando > :nth-child(2) { animation-delay: 40ms; }
 .fpa__painel.is-trocando > :nth-child(3) { animation-delay: 80ms; }
 .fpa__intro { max-width: 68ch; color: var(--tinta-suave); }
+.fpa__vazio { max-width: 68ch; padding: 22px 24px; border: 2px dashed var(--linha); border-radius: var(--raio); color: var(--tinta-suave); }
+.fpa__vazio b { display: block; margin-bottom: 4px; color: var(--tinta); }
 
 /* matérias por semestre e, dentro dele, pela área que as tem na grade */
 .fpa__semestre { margin-top: 26px; }
@@ -70,4 +73,7 @@
   .fpa__aba { padding: 13px 14px 12px; }
   .fpa__conta { font-size: .82rem; }
   .fpa__conta > span:nth-child(n+2) { display: none; }
+  /* três abas no celular: "Fuja das" vira uma linha pequena e o P1/P2/P3 fica grande */
+  .fpa__fuja { display: block; font: 700 .78rem/1.2 var(--fonte); color: var(--tinta-suave); }
+  .fpa__aba[aria-selected="true"] .fpa__fuja { color: var(--tinta); }
 }
