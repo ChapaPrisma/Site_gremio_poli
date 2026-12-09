@@ -6,7 +6,7 @@
 // Tudo vem de assets/js/dados/fuja-provas.js, gerado por ferramentas/fuja-provas.mjs a partir das páginas
 // iniciais dos sites originais: os números, os textos e os avisos ("1 de 3 provas parciais") são os de lá.
 
-import { fujaProvas as F } from "../dados/fuja-provas.js?v=202612091846";
+import { fujaProvas as F } from "../dados/fuja-provas.js?v=202612091904";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;
@@ -110,13 +110,4 @@ export default function fujaProvas(alvo, { url }) {
   new ResizeObserver(marcar).observe(lista);
 
   escolher(inicial(), { endereco: false });
-
-  // no chamado "Tem material para compartilhar?": as matérias de que ainda não há P3 no acervo
-  const faltam = document.getElementById("fujaFaltam");
-  const semP3 = F.p3?.faltam || [];
-  if (faltam && semP3.length) {
-    const nomes = semP3.length < 2 ? semP3[0] : `${semP3.slice(0, -1).join(", ")} e ${semP3[semP3.length - 1]}`;
-    faltam.textContent = `Não achamos P3 de ${nomes} no acervo. Se você tiver uma, mande pra gente: ela entra aqui, transcrita e resolvida.`;
-    faltam.hidden = false;
-  }
 }

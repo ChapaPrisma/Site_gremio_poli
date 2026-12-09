@@ -7,11 +7,11 @@
 // de reclamações (dados/reclamacoes.js, Supabase) e as grades dos cursos (assets/dados/disciplinas.json).
 // O texto das reclamações nunca chega ao público: só a gestão lê, no portal interno.
 
-import { lugares, lugarDe } from "../dados/unidades-usp.js?v=202612091846";
-import { NATUREZAS, semestres, carregarResumo, enviarReclamacao } from "../dados/reclamacoes.js?v=202612091846";
-import { cursos } from "../dados/cursos.js?v=202612091846";
-import { ligarBusca } from "./busca-disciplina.js?v=202612091846";
-import { carregarIndice, linkJupiter, textoCreditos } from "./ficha-disciplina.js?v=202612091846";
+import { lugares, lugarDe } from "../dados/unidades-usp.js?v=202612091904";
+import { NATUREZAS, semestres, carregarResumo, enviarReclamacao } from "../dados/reclamacoes.js?v=202612091904";
+import { cursos } from "../dados/cursos.js?v=202612091904";
+import { ligarBusca } from "./busca-disciplina.js?v=202612091904";
+import { carregarIndice, linkJupiter, textoCreditos } from "./ficha-disciplina.js?v=202612091904";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const dataBR = (iso) => (iso ? new Date(`${iso}T12:00:00`).toLocaleDateString("pt-BR") : "");

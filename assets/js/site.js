@@ -4,17 +4,17 @@
 // Componentes pesados, usados numa página só, entram em `sobDemanda`: o arquivo
 // só é baixado quando a página tem aquele componente.
 
-import { site } from "./config.js?v=202612091846";
-import { ramificacoes as registro, grupos, encontrar, destino } from "./ramificacoes.js?v=202612091846";
-import cabecalho from "./componentes/cabecalho.js?v=202612091846";
-import rodape from "./componentes/rodape.js?v=202612091846";
-import agora from "./componentes/agora.js?v=202612091846";
-import ramificacoes from "./componentes/ramificacoes.js?v=202612091846";
-import indice from "./componentes/indice.js?v=202612091846";
-import pagina from "./componentes/pagina.js?v=202612091846";
-import trilha from "./componentes/trilha.js?v=202612091846";
-import recursos from "./componentes/recursos.js?v=202612091846";
-import movimento from "./movimento.js?v=202612091846";
+import { site } from "./config.js?v=202612091904";
+import { ramificacoes as registro, grupos, encontrar, destino } from "./ramificacoes.js?v=202612091904";
+import cabecalho from "./componentes/cabecalho.js?v=202612091904";
+import rodape from "./componentes/rodape.js?v=202612091904";
+import agora from "./componentes/agora.js?v=202612091904";
+import ramificacoes from "./componentes/ramificacoes.js?v=202612091904";
+import indice from "./componentes/indice.js?v=202612091904";
+import pagina from "./componentes/pagina.js?v=202612091904";
+import trilha from "./componentes/trilha.js?v=202612091904";
+import recursos from "./componentes/recursos.js?v=202612091904";
+import movimento from "./movimento.js?v=202612091904";
 
 // Contador de visitas sem cookies e sem dados pessoais (GoatCounter, conta prisma-poli).
 // Conta só no endereço publicado; testes locais não entram. Cada página aparece pelo caminho,
@@ -34,32 +34,32 @@ export const url = (caminho) => (/^[a-z]+:/i.test(caminho) ? caminho : new URL(c
 
 const componentes = { cabecalho, rodape, agora, ramificacoes, indice, pagina, trilha, recursos };
 const sobDemanda = {
-  "guia-transparencia": () => import("./componentes/guia-transparencia.js?v=202612091846"),
-  "contas-admin": () => import("./componentes/contas-admin.js?v=202612091846"),
-  "guia-parcerias": () => import("./componentes/guia-parcerias.js?v=202612091846"),
-  "foto-mural": () => import("./componentes/foto-mural.js?v=202612091846"),
-  carrossel: () => import("./componentes/carrossel.js?v=202612091846"),
-  destaques: () => import("./componentes/destaques.js?v=202612091846"),
-  "manual-bixo": () => import("./componentes/manual-bixo.js?v=202612091846"),
-  "kit-bixo": () => import("./componentes/kit-bixo.js?v=202612091846"),
-  "video-leve": () => import("./componentes/video-leve.js?v=202612091846"),
-  "guia-circulares": () => import("./componentes/guia-circulares.js?v=202612091846"),
-  "area-politecnico": () => import("./componentes/area-politecnico.js?v=202612091846"),
-  "bixo-mensagens": () => import("./componentes/bixo-mensagens.js?v=202612091846"),
-  cursos: () => import("./componentes/cursos.js?v=202612091846"),
-  "poli-do-bienio": () => import("./componentes/poli-do-bienio.js?v=202612091846"),
-  extensoes: () => import("./componentes/extensoes.js?v=202612091846"),
-  "fichas-disciplinas": () => import("./componentes/fichas-disciplinas.js?v=202612091846"),
-  jornal: () => import("./componentes/jornal.js?v=202612091846"),
-  "mapa-servicos": () => import("./componentes/mapa-servicos.js?v=202612091846"),
-  "guia-salas": () => import("./componentes/guia-salas.js?v=202612091846"),
-  demanda: () => import("./componentes/demanda.js?v=202612091846"),
-  "mapa-problemas": () => import("./componentes/mapa-problemas.js?v=202612091846"),
-  "mapa-disciplinas": () => import("./componentes/mapa-disciplinas.js?v=202612091846"),
-  "guia-bandejoes": () => import("./componentes/guia-bandejoes.js?v=202612091846"),
-  "portal-abas": () => import("./componentes/portal-abas.js?v=202612091846"),
-  novidades: () => import("./componentes/novidades.js?v=202612091846"),
-  "fuja-provas": () => import("./componentes/fuja-provas.js?v=202612091846"),
+  "guia-transparencia": () => import("./componentes/guia-transparencia.js?v=202612091904"),
+  "contas-admin": () => import("./componentes/contas-admin.js?v=202612091904"),
+  "guia-parcerias": () => import("./componentes/guia-parcerias.js?v=202612091904"),
+  "foto-mural": () => import("./componentes/foto-mural.js?v=202612091904"),
+  carrossel: () => import("./componentes/carrossel.js?v=202612091904"),
+  destaques: () => import("./componentes/destaques.js?v=202612091904"),
+  "manual-bixo": () => import("./componentes/manual-bixo.js?v=202612091904"),
+  "kit-bixo": () => import("./componentes/kit-bixo.js?v=202612091904"),
+  "video-leve": () => import("./componentes/video-leve.js?v=202612091904"),
+  "guia-circulares": () => import("./componentes/guia-circulares.js?v=202612091904"),
+  "area-politecnico": () => import("./componentes/area-politecnico.js?v=202612091904"),
+  "bixo-mensagens": () => import("./componentes/bixo-mensagens.js?v=202612091904"),
+  cursos: () => import("./componentes/cursos.js?v=202612091904"),
+  "poli-do-bienio": () => import("./componentes/poli-do-bienio.js?v=202612091904"),
+  extensoes: () => import("./componentes/extensoes.js?v=202612091904"),
+  "fichas-disciplinas": () => import("./componentes/fichas-disciplinas.js?v=202612091904"),
+  jornal: () => import("./componentes/jornal.js?v=202612091904"),
+  "mapa-servicos": () => import("./componentes/mapa-servicos.js?v=202612091904"),
+  "guia-salas": () => import("./componentes/guia-salas.js?v=202612091904"),
+  demanda: () => import("./componentes/demanda.js?v=202612091904"),
+  "mapa-problemas": () => import("./componentes/mapa-problemas.js?v=202612091904"),
+  "mapa-disciplinas": () => import("./componentes/mapa-disciplinas.js?v=202612091904"),
+  "guia-bandejoes": () => import("./componentes/guia-bandejoes.js?v=202612091904"),
+  "portal-abas": () => import("./componentes/portal-abas.js?v=202612091904"),
+  novidades: () => import("./componentes/novidades.js?v=202612091904"),
+  "fuja-provas": () => import("./componentes/fuja-provas.js?v=202612091904"),
 };
 const contexto = { site, url, raiz: RAIZ, registro, grupos, encontrar, destino };
 
