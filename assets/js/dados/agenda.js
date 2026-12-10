@@ -6,15 +6,15 @@
 // O botão "Ver tudo" mostra a tabela inteira, inclusive o que ele não acompanha.
 //
 // Só entram datas com fonte. Hoje, o Calendário Escolar de 2027 da Pró-Reitoria de Graduação da USP.
-// As trilhas da Atlética, dos grupos de extensão, das palestras e das provas já existem (o aluno pode
+// As trilhas dos centros acadêmicos, da Atlética, dos grupos de extensão, das palestras e das provas já existem (o aluno pode
 // marcá-las) e esperam as datas: elas aparecem como "sem datas ainda" até alguém preencher.
 //
 // Para incluir uma data, acrescente em `eventos`:
 //   { trilha: "id-da-trilha", titulo: "O que acontece", inicio: "AAAA-MM-DD", fim: "AAAA-MM-DD" (opcional),
 //     hora: "19h" (opcional), local: "onde" (opcional), nota: "detalhe curto" (opcional), fonte: "id em fontes" }
 
-import { cursos } from "./cursos.js?v=202612101007";
-import { grupos } from "./extensoes.js?v=202612101007";
+import { cursos, centros } from "./cursos.js?v=202612101658";
+import { grupos } from "./extensoes.js?v=202612101658";
 
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -26,6 +26,7 @@ export const fontes = {
 export const tipos = [
   { id: "usp", nome: "Calendário da USP", texto: "Aulas, feriados, recessos e prazos de matrícula." },
   { id: "provas", nome: "Provas", texto: "As semanas de prova de cada engenharia." },
+  { id: "cas", nome: "Centros acadêmicos", texto: "Eventos, semanas acadêmicas e recepção de cada CA." },
   { id: "atletica", nome: "Atlética", texto: "Jogos e eventos, por modalidade." },
   { id: "extensoes", nome: "Grupos de extensão", texto: "O processo seletivo de cada grupo." },
   { id: "palestras", nome: "Palestras", texto: "Aulas Magnas e palestras com os grupos de extensão." },
@@ -46,6 +47,8 @@ export const trilhas = [
   { id: "usp-matricula", tipo: "usp", nome: "Matrícula e prazos no Júpiter" },
   { id: "usp-ingressantes", tipo: "usp", nome: "Ingressantes 2027 pela Fuvest" },
   ...cursos.map((c) => ({ id: `provas-${c.id}`, tipo: "provas", nome: c.nome })),
+  // os CAs como estão no Guia dos cursos (dados/cursos.js); o nome completo aparece embaixo da sigla no filtro
+  ...centros.map((c) => ({ id: `ca-${c.id}`, tipo: "cas", nome: c.sigla, texto: c.nome })),
   { id: "atletica-eventos", tipo: "atletica", nome: "Eventos da Atlética", texto: "Dia da Atlética, Copa Bixo, Copa AAAP, Zodíaco, Rato do Ano" },
   ...modalidades.map((m) => ({ id: `atletica-${slug(m)}`, tipo: "atletica", nome: m })),
   ...grupos.map((g) => ({ id: `extensao-${g.id}`, tipo: "extensoes", nome: g.nome })),

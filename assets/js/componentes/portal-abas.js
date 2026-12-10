@@ -4,9 +4,9 @@
 // (assets/js/ramificacoes.js); os dados, dos mesmos arquivos que as páginas usam. Nada é inventado: sem dado,
 // a aba diz isso. Uso: <div data-componente="portal-abas"></div>.
 
-import { bandejoes, situacao, carregarCardapio, hojeSP, agoraSP, hora } from "../dados/bandejoes.js?v=202612101007";
-import { LINHAS, GRUPOS } from "../dados/circulares.js?v=202612101007";
-import { fujaProvas } from "../dados/fuja-provas.js?v=202612101007";
+import { bandejoes, situacao, carregarCardapio, hojeSP, agoraSP, hora } from "../dados/bandejoes.js?v=202612101658";
+import { LINHAS, GRUPOS } from "../dados/circulares.js?v=202612101658";
+import { fujaProvas } from "../dados/fuja-provas.js?v=202612101658";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

@@ -10,9 +10,9 @@
 // Os avisos: assets/js/agenda-avisos.js, que o site.js roda em qualquer página quando estão ligados.
 // Os dados: assets/js/dados/agenda.js.
 
-import { tipos, trilhas, eventos, fontes, padrao } from "../dados/agenda.js?v=202612101007";
-import { hojeSP } from "../dados/tempo.js?v=202612101007";
-import { avisar } from "../agenda-avisos.js?v=202612101007";
+import { tipos, trilhas, eventos, fontes, padrao } from "../dados/agenda.js?v=202612101658";
+import { hojeSP } from "../dados/tempo.js?v=202612101658";
+import { avisar } from "../agenda-avisos.js?v=202612101658";
 
 const CHAVE = "gremio:agenda";
 const NIVEIS = [
@@ -177,7 +177,7 @@ export default function agenda(alvo) {
     const p = periodo(e);
     return `<li class="ag__item ag__item--${tipoDe(e)}${n ? ` ag__item--${n}` : " ag__item--fora"}">
       <b class="ag__item-titulo">${esc(e.titulo)}</b>
-      <span class="ag__item-meta">${esc(t?.nome || "")}${p ? ` · ${p}` : ""}${e.hora ? ` · ${esc(e.hora)}` : ""}${e.local ? ` · ${esc(e.local)}` : ""}</span>
+      <span class="ag__item-meta">${esc(t?.tipo === "cas" ? `${t.nome} (${t.texto})` : t?.nome || "")}${p ? ` · ${p}` : ""}${e.hora ? ` · ${esc(e.hora)}` : ""}${e.local ? ` · ${esc(e.local)}` : ""}</span>
       ${e.nota ? `<span class="ag__item-nota">${esc(e.nota)}</span>` : ""}
       <span class="ag__item-pe"><span class="ag__nivel">${n === "importante" ? "Importante" : n === "discreto" ? "Discreto" : "Você não acompanha"}</span>${f ? `<a href="${esc(f.url)}" target="_blank" rel="noopener">Fonte</a>` : ""}</span>
     </li>`;
@@ -232,7 +232,7 @@ export default function agenda(alvo) {
         <summary><span class="ag__grupo-cor" aria-hidden="true"></span><span class="ag__grupo-nome">${esc(tp.nome)}</span><span class="ag__grupo-conta">${marcadas ? `${marcadas} acompanhando` : ""}</span></summary>
         <p class="ag__grupo-texto">${esc(tp.texto)}</p>
         <ul class="ag__trilhas">${ts.map((t) => `<li class="ag__trilha">
-          <span class="ag__trilha-nome">${esc(t.nome)}<small>${contagem[t.id] ? `${contagem[t.id]} ${contagem[t.id] === 1 ? "data" : "datas"}` : "sem datas ainda"}</small></span>
+          <span class="ag__trilha-nome">${esc(t.nome)}${t.texto ? `<small class="ag__trilha-texto">${esc(t.texto)}</small>` : ""}<small>${contagem[t.id] ? `${contagem[t.id]} ${contagem[t.id] === 1 ? "data" : "datas"}` : "sem datas ainda"}</small></span>
           <span class="ag__seg" role="radiogroup" aria-label="${esc(t.nome)}">${NIVEIS.map((n) => `<label><input type="radio" name="ag-${t.id}" value="${n.id}"${(estado.nivel[t.id] || "") === n.id ? " checked" : ""}><span>${n.nome}</span></label>`).join("")}</span>
         </li>`).join("")}</ul>
       </details>`;

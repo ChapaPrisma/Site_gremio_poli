@@ -9,12 +9,14 @@
   --c-atletica: var(--aberto); --t-atletica: #fff;
   --c-extensoes: var(--sol);   --t-extensoes: var(--tinta);
   --c-palestras: var(--tinta-suave); --t-palestras: #fff;
+  --c-cas: var(--dado-1);      --t-cas: var(--tinta);
 }
 .ag__etiqueta--usp, .ag__ponto--usp, .ag__item--usp, .ag__grupo--usp { --c: var(--c-usp); --t: var(--t-usp); }
 .ag__etiqueta--provas, .ag__ponto--provas, .ag__item--provas, .ag__grupo--provas { --c: var(--c-provas); --t: var(--t-provas); }
 .ag__etiqueta--atletica, .ag__ponto--atletica, .ag__item--atletica, .ag__grupo--atletica { --c: var(--c-atletica); --t: var(--t-atletica); }
 .ag__etiqueta--extensoes, .ag__ponto--extensoes, .ag__item--extensoes, .ag__grupo--extensoes { --c: var(--c-extensoes); --t: var(--t-extensoes); }
 .ag__etiqueta--palestras, .ag__ponto--palestras, .ag__item--palestras, .ag__grupo--palestras { --c: var(--c-palestras); --t: var(--t-palestras); }
+.ag__etiqueta--cas, .ag__ponto--cas, .ag__item--cas, .ag__grupo--cas { --c: var(--c-cas); --t: var(--t-cas); }
 
 /* ---------- barra de cima ---------- */
 .ag__barra { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 12px 20px; }
@@ -134,6 +136,7 @@
 .ag__trilha + .ag__trilha { border-top: 1px dashed var(--linha); }
 .ag__trilha-nome { display: grid; font-weight: 700; line-height: 1.25; }
 .ag__trilha-nome small { font-weight: 600; font-size: .78rem; color: var(--tinta-suave); }
+.ag__trilha-nome .ag__trilha-texto { font-size: .84rem; color: var(--tinta); }
 .ag__seg { display: inline-flex; flex: none; border: 1.5px solid var(--tinta); border-radius: 999px; overflow: hidden; }
 .ag__seg label { position: relative; cursor: pointer; }
 .ag__seg label + label { border-left: 1.5px solid var(--tinta); }
