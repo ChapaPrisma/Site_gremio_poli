@@ -3,8 +3,8 @@
 // assets/js/dados/novidades.js. Uso: <div data-componente="novidades"></div>.
 // O cartão inteiro é clicável: o link é o título, esticado sobre o cartão (um só ponto de parada no Tab).
 
-import { novidades } from "../dados/novidades.js?v=202612091912";
-import { hojeSP } from "../dados/tempo.js?v=202612091912";
+import { novidades } from "../dados/novidades.js?v=202612101007";
+import { hojeSP } from "../dados/tempo.js?v=202612101007";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const dataBR = (iso) => iso.split("-").reverse().join("/");

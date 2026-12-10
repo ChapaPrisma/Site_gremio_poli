@@ -73,6 +73,16 @@ dá acesso a recursos do celular: notificações, compartilhar e salvar arquivos
 ### Página por página
 
 - **Área do aluno (`aluno/`):** é a tela inicial do app. O carrossel de destaques entra no topo.
+- **Agenda da Poli (topo de `aluno/`):** a grande razão para o app existir.
+  - Os avisos do site só saem quando uma página é aberta (`agenda-avisos.js`). No app, trocar por
+    `@capacitor/local-notifications`: ao marcar uma trilha como importante, agendar as notificações das datas
+    dela (na véspera e no dia), e refazer o agendamento quando os dados mudarem. Com notificação push de
+    verdade (avisar de uma data nova na hora), entra o Firebase Cloud Messaging, que pede um servidor.
+  - As escolhas (`gremio:agenda` no `localStorage`) vão para `@capacitor/preferences`.
+  - O `.ics` para o calendário do celular: no app, salvar com `@capacitor/filesystem` e abrir com
+    `@capacitor/share`, ou gravar direto no calendário com um plugin de calendário.
+  - O service worker `assets/js/agenda-sw.js` não é necessário no app.
+  - Os dados (`dados/agenda.js`) são leves e entram no pacote, renovados com "rede primeiro".
 - **Bandejões:** o cardápio vem do site no ar (ver "Dados sempre frescos"). É um bom candidato a
   notificação: "o cardápio de hoje saiu". Hoje a página não usa a localização do celular. Se um dia
   usar, o app precisa pedir a permissão com uma explicação.

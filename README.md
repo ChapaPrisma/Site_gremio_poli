@@ -46,6 +46,7 @@ assets/
     portal.css             peças das páginas do portal (abertura, módulos, chamado, calendário, formulário)
     jornal.css             estilos só do Jornal O Politécnico
     fuja.css               as abas de provas resolvidas na página do Fuja do Nabo
+    agenda.css             a Agenda da Poli, no topo da Área do aluno
     fuja-provas.css        cores e ajustes das páginas das matérias da Fuja das P2 e das P3 (à mão)
     fuja-provas-gerado.css o CSS dessas páginas, trazido dos sites originais (gerado, não editar)
   dados/
@@ -114,6 +115,14 @@ A página `transparencia/` (botão vermelho no fim do índice) mostra o saldo do
 As contas ficam num banco Supabase (leitura pública, escrita só para a lista de administradores). Passo a passo em `ferramentas/supabase/LEIA-ME.md`, tabelas e regras em `ferramentas/supabase/contas.sql`, e a ligação em `site.contas` no `config.js`. Enquanto o banco não estiver ligado, a Transparência lê `assets/dados/contas.json`.
 
 As vendas da loja entram sozinhas na Transparência: o painel **Vendas da loja** (em `admin/`) grava cada venda na tabela `vendas`, e um gatilho do banco (`ferramentas/supabase/loja.sql`) publica o total de cada dia como uma receita, sem nenhum dado de quem comprou. O futuro checkout online só precisa gravar os pedidos pagos na mesma tabela.
+
+## Agenda da Poli (Área do aluno)
+
+No topo de `aluno/`, a agenda junta as datas que importam: o calendário da USP (aulas, feriados, recessos, matrícula, ingressantes), as provas de cada engenharia, os jogos e eventos da Atlética por modalidade, o processo seletivo de cada grupo de extensão e as palestras. O componente é `componentes/agenda.js` (estilos em `assets/css/agenda.css`) e os dados ficam em `assets/js/dados/agenda.js`.
+
+- **Trilhas e níveis**: cada engenharia, modalidade, grupo e tipo de palestra é uma trilha. O aluno escolhe, trilha por trilha, "importante" (etiqueta colorida no dia, aviso e alarme) ou "discreto" (só um ponto no canto do dia). "Ver tudo" mostra a tabela inteira. As escolhas ficam só no navegador (`localStorage`, chave `gremio:agenda`).
+- **Datas**: só entram datas com fonte. Hoje há as do Calendário Escolar de 2027 da Pró-Reitoria de Graduação. As outras trilhas já existem e aparecem como "sem datas ainda". Para incluir uma data, acrescente um item em `eventos` (o formato está no topo do arquivo). As trilhas de provas vêm de `dados/cursos.js` e as dos grupos de `dados/extensoes.js`: um curso ou grupo novo ganha trilha sozinho.
+- **Avisos**: com os avisos ligados, `assets/js/agenda-avisos.js` roda em qualquer página (pelo `site.js`) e avisa das datas importantes no dia e na véspera, uma vez só. Um site estático não consegue avisar com o site fechado; para isso a agenda gera um `.ics` com as datas acompanhadas (alarme às 9h da véspera nas importantes), que o aluno junta ao calendário do celular. O Chrome do Android só mostra avisos por service worker: `assets/js/agenda-sw.js` é mínimo (sem cache) e só abre a agenda quando o aviso é tocado.
 
 ## Fuja das P2 e Fuja das P3 (Fuja do Nabo)
 
