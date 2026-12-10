@@ -13,8 +13,8 @@
 //   { trilha: "id-da-trilha", titulo: "O que acontece", inicio: "AAAA-MM-DD", fim: "AAAA-MM-DD" (opcional),
 //     hora: "19h" (opcional), local: "onde" (opcional), nota: "detalhe curto" (opcional), fonte: "id em fontes" }
 
-import { cursos, centros } from "./cursos.js?v=202612101859";
-import { grupos } from "./extensoes.js?v=202612101859";
+import { cursos, centros } from "./cursos.js?v=202612101922";
+import { grupos } from "./extensoes.js?v=202612101922";
 
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 
@@ -42,6 +42,9 @@ const modalidades = [
   "Voleibol Feminino", "Voleibol Masculino", "Xadrez",
 ];
 
+// grupos de extensoes.js que não entram na agenda
+const SEM_TRILHA = ["politecnicas"];
+
 export const trilhas = [
   { id: "usp-aulas", tipo: "usp", nome: "Aulas, feriados e recessos" },
   { id: "usp-matricula", tipo: "usp", nome: "Matrícula e prazos no Júpiter" },
@@ -51,7 +54,8 @@ export const trilhas = [
   ...centros.map((c) => ({ id: `ca-${c.id}`, tipo: "cas", nome: c.sigla, texto: c.nome })),
   { id: "atletica-eventos", tipo: "atletica", nome: "Eventos da Atlética", texto: "Dia da Atlética, Copa Bixo, Copa AAAP, Zodíaco, Rato do Ano" },
   ...modalidades.map((m) => ({ id: `atletica-${slug(m)}`, tipo: "atletica", nome: m })),
-  ...grupos.map((g) => ({ id: `extensao-${g.id}`, tipo: "extensoes", nome: g.nome })),
+  // o coletivo Politécnicas (R)existem saiu da agenda a pedido (continua na página de Extensões)
+  ...grupos.filter((g) => !SEM_TRILHA.includes(g.id)).map((g) => ({ id: `extensao-${g.id}`, tipo: "extensoes", nome: g.nome })),
   { id: "palestras-aulas-magnas", tipo: "palestras", nome: "Aulas Magnas" },
   { id: "palestras-extensao", tipo: "palestras", nome: "Palestras com os grupos de extensão" },
 ];
