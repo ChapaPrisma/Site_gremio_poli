@@ -13,8 +13,8 @@
 //   { trilha: "id-da-trilha", titulo: "O que acontece", inicio: "AAAA-MM-DD", fim: "AAAA-MM-DD" (opcional),
 //     hora: "19h" (opcional), local: "onde" (opcional), nota: "detalhe curto" (opcional), fonte: "id em fontes" }
 
-import { cursos, centros } from "./cursos.js?v=202612101658";
-import { grupos } from "./extensoes.js?v=202612101658";
+import { cursos, centros } from "./cursos.js?v=202612101859";
+import { grupos } from "./extensoes.js?v=202612101859";
 
 const slug = (s) => s.normalize("NFD").replace(/[̀-ͯ]/g, "").toLowerCase().replace(/[^a-z0-9]+/g, "-").replace(/^-|-$/g, "");
 

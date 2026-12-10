@@ -5,8 +5,8 @@
 // (a tabela de politecnico.sql não foi criada): no envio, um aviso na própria página manda escrever por e-mail.
 // Uso: marcação em politecnico/index.html e <div data-componente="area-politecnico"></div>.
 
-import { cursos } from "../dados/cursos.js?v=202612101658";
-import { supabase, configurado } from "../dados/contas.js?v=202612101658";
+import { cursos } from "../dados/cursos.js?v=202612101859";
+import { supabase, configurado } from "../dados/contas.js?v=202612101859";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const nomeCurso = (id) => cursos.find((c) => c.id === id)?.nome || id;

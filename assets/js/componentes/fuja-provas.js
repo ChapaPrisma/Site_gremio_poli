@@ -9,7 +9,7 @@
 // Tudo vem de assets/js/dados/fuja-provas.js, gerado por ferramentas/fuja-provas.mjs a partir das páginas
 // iniciais dos sites originais: os números, os textos e os avisos ("1 de 3 provas parciais") são os de lá.
 
-import { fujaProvas as F } from "../dados/fuja-provas.js?v=202612101658";
+import { fujaProvas as F } from "../dados/fuja-provas.js?v=202612101859";
 
 const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" }[c]));
 const calmo = () => matchMedia("(prefers-reduced-motion: reduce)").matches;

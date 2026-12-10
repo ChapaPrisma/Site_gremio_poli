@@ -9,8 +9,8 @@
 // No Android, o Chrome não aceita `new Notification()`: o aviso sai pelo service worker mínimo
 // assets/js/agenda-sw.js, que não guarda nada em cache e só abre a agenda quando o aviso é tocado.
 
-import { eventos, trilhas, padrao } from "./dados/agenda.js?v=202612101658";
-import { hojeSP } from "./dados/tempo.js?v=202612101658";
+import { eventos, trilhas, padrao } from "./dados/agenda.js?v=202612101859";
+import { hojeSP } from "./dados/tempo.js?v=202612101859";
 
 const CHAVE = "gremio:agenda";
 const MESES = ["jan", "fev", "mar", "abr", "mai", "jun", "jul", "ago", "set", "out", "nov", "dez"];
@@ -42,7 +42,7 @@ export async function avisar() {
   if ("serviceWorker" in navigator) {
     // (não dá para esperar navigator.serviceWorker.ready: o worker mora em assets/js/ e não controla as páginas;
     // basta ele estar ativo para mostrar o aviso)
-    try { reg = await navigator.serviceWorker.register(new URL("./agenda-sw.js?v=202612101658", import.meta.url)); await ativo(reg); } catch { reg = null; }
+    try { reg = await navigator.serviceWorker.register(new URL("./agenda-sw.js?v=202612101859", import.meta.url)); await ativo(reg); } catch { reg = null; }
   }
   for (const e of vez) {
     const quando = e.inicio === hoje ? "Hoje" : "Amanhã";

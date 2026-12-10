@@ -64,6 +64,8 @@
 .cabecalho__menu a:not(.botao):hover { background: var(--azul-tinta); }
 .cabecalho .botao--acesso { margin-left: 8px; }
 .cabecalho__menu-botao { display: none; }
+/* logo acima de 1000px o menu inteiro mal cabe: os links ficam mais juntos */
+@media (max-width: 1100px) { .cabecalho__menu { gap: 0; } .cabecalho__menu a:not(.botao) { padding-inline: 8px; } }
 @media (max-width: 1000px) {
   .cabecalho__indice, .cabecalho__menu { display: none; }
   .cabecalho__menu-botao { display: inline-flex; margin-left: auto; }
@@ -131,6 +133,33 @@
   .leiaute { grid-template-columns: minmax(0, 1fr); }
   .leiaute .indice--lateral { display: none; }
 }
+
+/* Barra lateral (páginas com .leiaute--pagina, do computador para cima): o índice da área fica preso à borda
+   esquerda da tela, da altura da janela abaixo do cabeçalho, com fundo e rolagem próprios, e pode ser
+   recolhido (o estado fica no navegador, chave "gremio:lateral"). No celular continua a gaveta do cabeçalho. */
+@media (min-width: 1024px) {
+  .container.leiaute--pagina { --lateral: 272px; max-width: none; padding: 0 0 var(--bloco); grid-template-columns: var(--lateral) minmax(0, 1fr); gap: 0; transition: grid-template-columns .25s var(--mov-curva, ease); }
+  .leiaute--pagina .indice--lateral { position: sticky; top: calc(var(--altura-cabecalho) + 1px); align-self: start; height: calc(100vh - var(--altura-cabecalho) - 1px); max-height: none; overflow-x: hidden; overflow-y: auto; padding: 14px 18px 24px; background: var(--painel); border-right: 2px solid var(--tinta); overscroll-behavior: contain; scrollbar-width: thin; }
+  .leiaute--pagina .leiaute__principal { width: 100%; max-width: calc(var(--largura) - 240px); margin-inline: auto; padding: 36px clamp(24px, 4vw, 56px) 0; }
+  .leiaute--pagina.leiaute--largo .leiaute__principal { max-width: calc(1400px - 240px); }
+  .leiaute--pagina .indice--lateral .indice__cabeca { background: var(--papel); }
+  .leiaute--pagina .indice--lateral a:not([aria-current]):hover { background: var(--papel); }
+
+  .indice__recolher { display: flex; align-items: center; gap: 8px; margin: 0 0 12px auto; min-height: 34px; padding: 0 12px; border: 0; border-radius: 999px; background: transparent; color: var(--tinta-suave); font: 700 .85rem var(--fonte); cursor: pointer; }
+  .indice__recolher:hover { background: var(--papel); color: var(--tinta); }
+  .indice__recolher svg { flex: none; transition: transform .25s var(--mov-curva, ease); }
+
+  html.lateral-recolhida .container.leiaute--pagina { --lateral: 60px; }
+  html.lateral-recolhida .leiaute--pagina .indice--lateral { padding: 14px 8px; overflow: hidden; }
+  html.lateral-recolhida .leiaute--pagina .indice--lateral > :not(.indice__recolher) { display: none; }
+  html.lateral-recolhida .indice__recolher { width: 42px; height: 42px; margin: 0 auto; padding: 0; justify-content: center; border: var(--borda); background: var(--papel); color: var(--tinta); }
+  html.lateral-recolhida .indice__recolher span { display: none; }
+  html.lateral-recolhida .indice__recolher svg { transform: rotate(180deg); }
+}
+@media (min-width: 1024px) and (prefers-reduced-motion: reduce) {
+  .container.leiaute--pagina, .indice__recolher svg { transition: none; }
+}
+@media (max-width: 1023px) { .indice__recolher { display: none; } }
 
 /* Índice lateral da página inicial: o botão do índice completo vem antes da árvore. */
 .leiaute .indice--lateral-home { position: sticky; top: calc(var(--altura-cabecalho) + 28px); }

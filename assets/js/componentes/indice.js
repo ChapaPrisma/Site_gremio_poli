@@ -86,4 +86,31 @@ export default function indice(alvo, contexto) {
   const area = alvo.dataset.raiz;
   const rotulo = area ? `Índice: ${contexto.encontrar(area)?.no.titulo || "área"}` : "Índice do site";
   alvo.innerHTML = `<nav class="indice indice--${modo}" aria-label="${rotulo}">${area ? arvoreDaArea(contexto, area) : arvore(contexto)}</nav>`;
+  if (modo === "lateral" && alvo.closest(".leiaute--pagina")) barraLateral(alvo.querySelector("nav"));
+}
+
+// Na barra lateral (assets/css/componentes.css, "Barra lateral"), um botão recolhe o índice para uma faixa
+// estreita e abre de novo. A escolha vale para o site inteiro e fica no navegador.
+const CHAVE_LATERAL = "gremio:lateral";
+function barraLateral(nav) {
+  const raiz = document.documentElement;
+  let recolhida = false;
+  try { recolhida = localStorage.getItem(CHAVE_LATERAL) === "recolhida"; } catch {}
+  const botao = document.createElement("button");
+  botao.type = "button";
+  botao.className = "indice__recolher";
+  botao.innerHTML = `<svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M11 17l-5-5 5-5M18 17l-5-5 5-5"/></svg><span>Recolher</span>`;
+  const aplicar = () => {
+    raiz.classList.toggle("lateral-recolhida", recolhida);
+    botao.setAttribute("aria-expanded", String(!recolhida));
+    botao.setAttribute("aria-label", recolhida ? "Mostrar o menu" : "Recolher o menu");
+    botao.title = recolhida ? "Mostrar o menu" : "Recolher o menu";
+  };
+  botao.addEventListener("click", () => {
+    recolhida = !recolhida;
+    try { localStorage.setItem(CHAVE_LATERAL, recolhida ? "recolhida" : "aberta"); } catch {}
+    aplicar();
+  });
+  nav.prepend(botao);
+  aplicar();
 }

@@ -41,7 +41,7 @@ assets/
   css/
     tokens.css             cores, fontes e medidas (identidade visual)
     base.css               reset, tipografia e utilitários
-    componentes.css        botões, chips, cabeçalho, índice, seções, cartões, rodapé
+    componentes.css        botões, chips, cabeçalho, índice (barra lateral recolhível no computador), seções, cartões, rodapé
     bandejoes.css          estilos só do guia dos bandejões
     portal.css             peças das páginas do portal (abertura, módulos, chamado, calendário, formulário)
     jornal.css             estilos só do Jornal O Politécnico

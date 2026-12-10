@@ -14,8 +14,8 @@
 //
 // Dados: dados/predios-poli.js (nomes, endereços) e assets/dados/campus-poli.json (OpenStreetMap).
 
-import { predios, bienio } from "../dados/predios-poli.js?v=202612101658";
-import { centros } from "../dados/cursos.js?v=202612101658";
+import { predios, bienio } from "../dados/predios-poli.js?v=202612101859";
+import { centros } from "../dados/cursos.js?v=202612101859";
 
 const NS = "http://www.w3.org/2000/svg";
 const GRAU = Math.PI / 180;

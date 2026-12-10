@@ -10,9 +10,9 @@
 // Os avisos: assets/js/agenda-avisos.js, que o site.js roda em qualquer página quando estão ligados.
 // Os dados: assets/js/dados/agenda.js.
 
-import { tipos, trilhas, eventos, fontes, padrao } from "../dados/agenda.js?v=202612101658";
-import { hojeSP } from "../dados/tempo.js?v=202612101658";
-import { avisar } from "../agenda-avisos.js?v=202612101658";
+import { tipos, trilhas, eventos, fontes, padrao } from "../dados/agenda.js?v=202612101859";
+import { hojeSP } from "../dados/tempo.js?v=202612101859";
+import { avisar } from "../agenda-avisos.js?v=202612101859";
 
 const CHAVE = "gremio:agenda";
 const NIVEIS = [
