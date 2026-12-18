@@ -1,9 +1,9 @@
 {
- "atualizadoEm": "2026-12-17T17:59:50.744Z",
+ "atualizadoEm": "2026-12-18T14:48:27.342Z",
  "fonte": "Cardápio+ USP (uspdigital.usp.br/rucard)",
  "restaurantes": {
   "central": {
-   "atualizadoEm": "2026-12-17T17:59:50.744Z",
+   "atualizadoEm": "2026-12-18T14:48:27.342Z",
    "dias": {
     "2026-12-14": {
      "almoco": [
@@ -73,9 +73,9 @@
      "almoco": [
       "Arroz / feijão / arroz integral",
       "Bife de alcatra acebolado",
-      "Opção: PVT com legumes",
+      "Opção: PVT com ervilhas",
       "Virado de milho",
-      "Salada de escarola",
+      "Salada de escarola com beterraba",
       "Maçã",
       "Minipão / refresco"
      ],
@@ -100,7 +100,7 @@
    }
   },
   "prefeitura": {
-   "atualizadoEm": "2026-12-17T17:59:50.744Z",
+   "atualizadoEm": "2026-12-18T14:48:27.342Z",
    "dias": {
     "2026-12-14": {
      "almoco": [
@@ -173,7 +173,7 @@
    }
   },
   "fisica": {
-   "atualizadoEm": "2026-12-17T17:59:50.744Z",
+   "atualizadoEm": "2026-12-18T14:48:27.342Z",
    "dias": {
     "2026-12-14": {
      "almoco": [],
@@ -206,7 +206,7 @@
    }
   },
   "quimica": {
-   "atualizadoEm": "2026-12-17T17:59:50.744Z",
+   "atualizadoEm": "2026-12-18T14:48:27.342Z",
    "dias": {
     "2026-12-14": {
      "almoco": [
