@@ -1,9 +1,9 @@
 {
- "atualizadoEm": "2026-12-18T20:19:46.657Z",
+ "atualizadoEm": "2026-12-21T17:43:12.346Z",
  "fonte": "Cardápio+ USP (uspdigital.usp.br/rucard)",
  "restaurantes": {
   "central": {
-   "atualizadoEm": "2026-12-18T20:19:46.657Z",
+   "atualizadoEm": "2026-12-21T17:43:12.346Z",
    "dias": {
     "2026-12-14": {
      "almoco": [
@@ -100,242 +100,162 @@
    }
   },
   "prefeitura": {
-   "atualizadoEm": "2026-12-18T20:19:46.657Z",
+   "atualizadoEm": "2026-12-21T17:43:12.346Z",
    "dias": {
-    "2026-12-14": {
-     "almoco": [
-      "Arroz / feijão preto / arroz integral",
-      "Hamburguer grelhado com molho mostarda",
-      "Opção: Omelete de forno",
-      "Legumes sauté",
-      "Salada de alface",
-      "Laranja",
-      "Minipão / refresco"
-     ],
-     "jantar": []
-    },
-    "2026-12-15": {
-     "almoco": [
-      "Arroz / feijão / arroz integral",
-      "Sobrecoxa de frango assada",
-      "Opção: Hambúrguer de PVT",
-      "Creme de milho",
-      "Salada de repolho",
-      "Gelatina",
-      "Minipão / refresco"
-     ],
-     "jantar": []
-    },
-    "2026-12-16": {
-     "almoco": [
-      "Arroz / feijão / arroz integral",
-      "Torta madalena",
-      "Opção: Torta madalena de PVT",
-      "Repolho refogado",
-      "Salada de cenoura",
-      "Banana",
-      "Minipão / refresco"
-     ],
-     "jantar": []
-    },
-    "2026-12-17": {
-     "almoco": [
-      "Arroz / feijão / arroz integral",
-      "Frango empanado",
-      "Opção: Estrogonofe de grão-de-bico",
-      "Abobrinha refogada",
-      "Salada de almeirão",
-      "Biscoito de chocolate",
-      "Minipão / refresco"
-     ],
-     "jantar": []
-    },
-    "2026-12-18": {
-     "almoco": [
-      "Arroz / feijão / arroz integral",
-      "Cupim com molho vinagrete",
-      "Opção: Lasanha de PVT com milho",
-      "Acelga com cenoura ralada",
-      "Salada de beterraba",
-      "Melancia",
-      "Minipão / refresco"
-     ],
-     "jantar": []
-    },
-    "2026-12-19": {
+    "2026-12-21": {
      "almoco": [],
      "jantar": []
     },
-    "2026-12-20": {
+    "2026-12-22": {
+     "almoco": [],
+     "jantar": []
+    },
+    "2026-12-23": {
+     "almoco": [],
+     "jantar": []
+    },
+    "2026-12-24": {
+     "almoco": [],
+     "jantar": []
+    },
+    "2026-12-25": {
+     "almoco": [],
+     "jantar": []
+    },
+    "2026-12-26": {
+     "almoco": [],
+     "jantar": []
+    },
+    "2026-12-27": {
      "almoco": [],
      "jantar": []
     }
    }
   },
   "fisica": {
-   "atualizadoEm": "2026-12-18T20:19:46.657Z",
+   "atualizadoEm": "2026-12-21T17:43:12.346Z",
    "dias": {
-    "2026-12-14": {
+    "2026-12-21": {
      "almoco": [],
      "jantar": []
     },
-    "2026-12-15": {
+    "2026-12-22": {
      "almoco": [],
      "jantar": []
     },
-    "2026-12-16": {
+    "2026-12-23": {
      "almoco": [],
      "jantar": []
     },
-    "2026-12-17": {
+    "2026-12-24": {
      "almoco": [],
      "jantar": []
     },
-    "2026-12-18": {
+    "2026-12-25": {
      "almoco": [],
      "jantar": []
     },
-    "2026-12-19": {
+    "2026-12-26": {
      "almoco": [],
      "jantar": []
     },
-    "2026-12-20": {
+    "2026-12-27": {
      "almoco": [],
      "jantar": []
     }
    }
   },
   "quimica": {
-   "atualizadoEm": "2026-12-18T20:19:46.657Z",
+   "atualizadoEm": "2026-12-21T17:43:12.346Z",
    "dias": {
-    "2026-12-14": {
+    "2026-12-21": {
      "almoco": [
       "Arroz / feijão / arroz integral",
-      "Carne em tiras grelhadas com molho de pimentões",
-      "Opção: PVT com pimentões",
-      "Couve-flor gratinada",
-      "Salada de alface crespa",
-      "Bananada",
-      "Minipão / refresco"
-     ],
-     "jantar": [
-      "Arroz / feijão / arroz integral",
-      "Filé de coxa de frango grelhado com molho de ervas",
-      "Opção: Tomate recheado com queijo",
-      "Jardineira de legumes",
+      "Lagarto assado com molho madeira",
+      "Opção: PVT com alho-poró",
+      "Cuscuz",
       "Salada de almeirão",
       "Maçã",
       "Minipão / refresco"
-     ]
-    },
-    "2026-12-15": {
-     "almoco": [
-      "Arroz / feijão / arroz integral",
-      "Filé de peito de frango grelhado com molho vinagrete",
-      "Opção: Feijão fradinho com queijo branco",
-      "Abóbora de forno",
-      "Salada de acelga",
-      "Melancia",
-      "Minipão / refresco"
      ],
      "jantar": [
       "Arroz / feijão / arroz integral",
-      "Hambúrguer com molho pizzaiolo",
-      "Opção: Hambúrguer de PVT",
-      "Mandioca sauté",
-      "Salada de alface",
-      "Pudim de coco com calda de caramelo",
-      "Minipão / refresco"
-     ]
-    },
-    "2026-12-16": {
-     "almoco": [
-      "Arroz / feijão / arroz integral",
-      "Peixe à portuguesa",
-      "Opção: Xadrez de PVT",
-      "Cenoura com alho-poró",
-      "Salada de catalonha",
-      "Gelatina de morango",
-      "Minipão / refresco"
-     ],
-     "jantar": [
-      "Arroz / feijão / arroz integral",
-      "Lagarto com molho de azeitonas",
-      "Opção: Puchero vegetariano",
-      "Brócolis ao alho",
-      "Salada de beterraba ralada",
-      "Abacaxi",
-      "Minipão / refresco"
-     ]
-    },
-    "2026-12-17": {
-     "almoco": [
-      "Arroz / feijão preto / arroz integral",
-      "Filé de coxa de frango grelhado com molho de laranja",
-      "Opção: Lentilha à primavera",
-      "Macarrão ao sugo",
-      "Salada de alface crespa",
-      "Melão",
-      "Minipão / refresco"
-     ],
-     "jantar": [
-      "Arroz / feijão preto / arroz integral",
-      "Bife de alcatra com molho de caçarola",
-      "Opção: PVT com milho",
-      "Quibebe",
-      "Salada de acelga",
-      "Manjar com calda de ameixa",
-      "Minipão / refresco"
-     ]
-    },
-    "2026-12-18": {
-     "almoco": [
-      "Arroz / feijão / arroz integral",
-      "Linguiça com molho acebolado",
+      "Frango xadrez",
       "Opção: Omelete de forno",
-      "Couve refogada",
+      "Couve-flor com azeitona",
+      "Salada de pepino com tomate",
+      "Bolinho de chocolate",
+      "Minipão / refresco"
+     ]
+    },
+    "2026-12-22": {
+     "almoco": [
+      "Arroz / feijão preto / arroz integral",
+      "Filé de coxa de frango com molho de azeitona",
+      "Opção: Almôndega de feijão preto",
+      "Batata corada",
+      "Salada de alface",
+      "Flan de baunilha",
+      "Minipão / refresco"
+     ],
+     "jantar": [
+      "Arroz / feijão preto / arroz integral",
+      "Linguiça com molho de cebola",
+      "Opção: PVT com brócolis",
+      "Cenoura com vagem",
+      "Salada de escarola",
+      "Mexerica",
+      "Minipão / refresco"
+     ]
+    },
+    "2026-12-23": {
+     "almoco": [
+      "Arroz / feijão / arroz integral",
+      "Carne moída ao sugo",
+      "Opção: PVT com legumes",
+      "Escarola refogada",
       "Salada de pepino",
-      "Maria mole",
+      "Banana",
       "Minipão / refresco"
      ],
      "jantar": [
       "Arroz / feijão / arroz integral",
-      "Filé de peito de frango empanado",
-      "Opção: Charuto de repolho com PVT",
-      "Vagem refogada",
-      "Salada de agrião",
-      "Melão",
-      "Minipão / refresco"
-     ]
-    },
-    "2026-12-19": {
-     "almoco": [
-      "Arroz / feijão / arroz integral",
-      "Almôndega ao sugo",
-      "Opção: Quibe de PVT",
+      "Sobrecoxa de frango assada com molho de laranja",
+      "Opção: Puchero vegetariano",
       "Abobrinha refogada",
       "Salada de almeirão",
-      "Melancia",
-      "Minipão / refresco"
-     ],
-     "jantar": [
-      "Arroz / feijão / arroz integral",
-      "Carne em cubos molho de alho-poró",
-      "Opção: PVT com azeitonas",
-      "Cuscuz",
-      "Salada de catalonha",
-      "Bananada",
+      "Gelatina de morango",
       "Minipão / refresco"
      ]
     },
-    "2026-12-20": {
+    "2026-12-24": {
+     "almoco": [],
+     "jantar": []
+    },
+    "2026-12-25": {
+     "almoco": [],
+     "jantar": []
+    },
+    "2026-12-26": {
      "almoco": [
       "Arroz / feijão / arroz integral",
-      "Sobrecoxa de frango assada",
-      "Opção: PVT com berinjela",
-      "Mandioca corada",
-      "Salada de escarola",
-      "Bolinho de chocolate",
+      "Filé de frango empanado",
+      "Opção: Quibe de PVT",
+      "Chuchu com milho",
+      "Salada de mostarda",
+      "Laranja",
+      "Minipão / refresco"
+     ],
+     "jantar": []
+    },
+    "2026-12-27": {
+     "almoco": [
+      "Arroz / feijão / arroz integral",
+      "Copa lombo com molho abacaxi",
+      "Opção: Soja com vinagrete",
+      "Beterraba sauté",
+      "Salada de catalonha",
+      "Melão",
       "Minipão / refresco"
      ],
      "jantar": []
